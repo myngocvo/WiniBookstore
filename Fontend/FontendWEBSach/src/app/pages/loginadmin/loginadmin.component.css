@@ -1,0 +1,213 @@
+﻿.topComponent {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: 'Jost', sans-serif;
+  background: linear-gradient(rgba(20,20,25,.45), rgba(20,20,25,.55)), url('../../../assets/login-bg.svg') center / cover no-repeat fixed;
+}
+
+.wrap { display: flex; align-items: center; justify-content: center; gap: 32px; width: 100%; flex-wrap: wrap; padding: 16px; box-sizing: border-box; }
+.main { flex: 0 1 460px; }
+.pass-field { position: relative; width: 70%; margin: 0 auto; }
+.pass-field input { width: 100%; box-sizing: border-box; margin: 10px 0; }
+.eye { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); cursor: pointer; user-select: none; }
+.msg { width: 75%; margin: 8px auto 0; text-align: center; font-size: .95rem; }
+.msg.err { color: #c62828; }
+.msg.ok { color: #2e7d32; }
+.login .msg.err { color: #ffd2d2; background: rgba(150,0,0,.35); padding: 6px; border-radius: 5px; }
+.login .msg.ok { color: #e3ffe6; }
+.hint { text-align: center; color: #555; width: 80%; margin: 10px auto; font-size: .95rem; }
+.link a { color: #5b5a52; cursor: pointer; text-decoration: underline; }
+button:disabled { opacity: .55; cursor: not-allowed; }
+.demo { flex: 0 1 320px; background: rgba(255,255,255,.92); border-radius: 10px; padding: 18px 20px; box-shadow: 0 10px 40px rgba(0,0,0,.45); font-size: .95rem; color: #333; }
+.demo h3 { margin: 4px 0 10px; font-size: 1.05rem; }
+.demo .acc { border: 1px dashed #97978d; border-radius: 8px; padding: 8px 10px; margin-bottom: 10px; cursor: pointer; transition: background .15s; }
+.demo .acc:hover { background: #f1efe6; }
+.demo code { background: #eee; padding: 1px 6px; border-radius: 4px; }
+.demo ol { padding-left: 18px; margin: 0 0 10px; }
+.otp-demo { background: #fff6d6; border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; }
+.otp-demo code { font-size: 1.3rem; letter-spacing: 3px; font-weight: bold; }
+.otp-demo button { width: auto; height: auto; margin: 6px 0 0; padding: 6px 12px; font-size: .9rem; background: #97978d; color: #fff; }
+.demo .reset { color: #777; }
+.forgetPass form { display: block; }
+
+.main {
+  width: 80%; 
+  max-width: 500px;
+  height: 95vh; 
+  max-height: 800px; 
+  background: #97978d;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 5px 20px 50px #000;
+}
+
+#chk {
+  display: none;
+}
+
+.login,
+.forgetPass {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+label {
+  color: #fff;
+  font-size: 2rem;
+  justify-content: center;
+  display: flex;
+  margin: 20px 0;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .5s ease-in-out;
+  text-align: center;
+}
+
+.login{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+input {
+  width: 70%;
+  height: 10%; 
+  background: #e0dede;
+  justify-content: center;
+  display: flex;
+  margin: 10px auto;
+  padding: 12px;
+  border: none;
+  outline: none;
+  border-radius: 5px;
+font-size: 1.2em;
+font-family: 'Jost', sans-serif;
+}
+
+.otp-container {
+  display: flex;
+  justify-content: center;
+  margin: 0 auto;
+  width: 75%;
+}
+
+.otp-container input {
+  width: 44px; height: 48px; padding: 0; margin: 0 5px;
+  text-align: center;
+}
+/*  */
+
+.otp-options {
+  display: flex;
+  width: 75%;
+  margin: 0 auto;
+  padding: 0 5px;
+  justify-content: center;
+}
+
+button {
+  width: 50%; 
+  height: 50px; 
+  margin: 10px auto;
+  justify-content: center;
+  display: block;
+  color: #97978d;
+  background: #fff; 
+  font-size: 1.2em;
+  font-weight: bold;
+  margin-top: 30px;
+  outline: none;
+  border: none;
+  border-radius: 5px;
+  transition: .2s ease-in;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #97978d;
+  color: #fff;
+}
+
+.forgetPass {
+  height: 100%;
+  background: #eee;
+  border-radius: 60% / 10%;
+  transform: translateY(-120px);
+  transition: .8s ease-in-out;
+}
+
+.forgetPass label {
+  padding-top: 1.5rem;
+  color: #97978d;
+  transform: scale(.6);
+}
+
+#chk:checked ~ .forgetPass {
+  transform: translateY(-650px);
+}
+
+#chk:checked ~ .forgetPass label {
+  transform: scale(1);
+}
+
+#chk:checked ~ .login label {
+  transform: scale(.6);
+}
+
+@media (max-width: 768px) {
+  .main {
+      width: 70%; 
+      height: 75vh;
+  }
+
+  label {
+      font-size: 2em; 
+  }
+
+  input,
+  button {
+      width: 70%;
+  font-size: 1em;
+  }
+#chk:checked ~ .forgetPass {
+  transform: translateY(-400px);
+}
+#chk:checked ~ .forgetPass label {
+  transform: scale(1);
+}
+
+#chk:checked ~ .login label {
+  transform: scale(.6);
+}
+}
+
+@media (max-width: 480px) {
+  .main {
+      width: 60%;
+      height: 60vh;
+  }
+
+  label {
+      font-size: 1.8em; 
+  }
+
+  input,
+  button {
+      width: 60%;
+  font-size: 1.2em;
+  }
+#chk:checked ~ .forgetPass {
+  transform: translateY(-100px);
+}
+#chk:checked ~ .forgetPass label {
+  transform: scale(1);
+}
+
+#chk:checked ~ .login label {
+  transform: scale(.6);
+}
+}

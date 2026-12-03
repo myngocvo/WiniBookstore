@@ -1,0 +1,391 @@
+/* TRANG SẢN PHẨM — phong cách Wini BookStore */
+.product {
+  font-family: var(--wini-font);
+  padding: 28px 0 64px;
+  background: var(--wini-white);
+}
+
+.container-k {
+  max-width: 1280px;
+  margin: 0 auto 40px;
+  padding: 0 32px;
+  box-sizing: border-box;
+}
+
+.crumb { display: block; font-size: 12px; color: var(--wini-muted); margin-bottom: 18px; }
+.crumb b { color: var(--wini-text); font-weight: 600; }
+
+/* ----- Khối chính ----- */
+.product-content {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  padding: 36px;
+  background: #fff;
+  border-radius: var(--wini-radius-lg);
+  box-shadow: var(--wini-shadow);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--wini-radius-lg);
+  background: rgba(2, 2, 4, .55);
+  color: var(--wini-gold-200);
+  font-size: 2em;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+.product-left {
+  display: flex;
+  gap: 18px;
+}
+
+.product-left-small-img {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.product-left-small-img img {
+  width: 72px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  background: var(--wini-cream);
+  transition: border-color .2s ease;
+}
+
+.product-left-small-img img.active,
+.product-left-small-img img:hover { border-color: var(--wini-gold-600); }
+
+.product-left-big-img {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 460px;
+  border-radius: var(--wini-radius);
+  background: var(--wini-cream);
+  overflow: hidden;
+}
+
+.big-glow {
+  position: absolute;
+  width: 70%;
+  height: 40%;
+  bottom: 10%;
+  background: radial-gradient(ellipse, rgba(220, 195, 126, .55), transparent 70%);
+  filter: blur(14px);
+}
+
+.product-left-big-img img {
+  position: relative;
+  max-width: 62%;
+  max-height: 400px;
+  object-fit: contain;
+  border-radius: 4px 8px 8px 4px;
+  box-shadow: 0 24px 40px rgba(0, 0, 0, .28);
+}
+
+.product-cat {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--wini-gold-700);
+  background: #f8f0d8;
+  border-radius: 999px;
+  padding: 5px 12px;
+}
+
+.product-title {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 14px 0 12px;
+  color: var(--wini-text);
+}
+
+.product-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--wini-muted);
+}
+
+.product-meta b { color: var(--wini-text); font-weight: 600; }
+.dot { width: 4px; height: 4px; border-radius: 50%; background: #d6cfbd; }
+.meta-rating { display: inline-flex; align-items: center; gap: 3px; }
+.meta-rating mat-icon { color: var(--wini-star); font-size: 18px; height: 18px; width: 18px; }
+
+.product-price {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 24px 0 18px;
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: var(--wini-cream);
+}
+
+.product-price b { font-size: 32px; font-weight: 800; color: var(--wini-text); }
+.product-price s { font-size: 15px; color: #a8a294; }
+
+.badge {
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--wini-red);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.product-desc {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #555;
+  margin: 0 0 22px;
+}
+
+.quantity {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.quantity .label { font-size: 13px; font-weight: 700; }
+
+.quantity input {
+  width: 84px;
+  height: 42px;
+  text-align: center;
+  border: 1px solid #ddd5c1;
+  border-radius: 999px;
+  font-family: var(--wini-font);
+  font-weight: 600;
+  outline: none;
+}
+
+.quantity input:focus { border-color: var(--wini-gold-600); }
+.stock { font-size: 12px; color: var(--wini-muted); }
+
+.product-right-button { display: flex; gap: 12px; flex-wrap: wrap; }
+.product-right-button .wini-btn { padding: 14px 30px; font-size: 15px; }
+.product-right-button mat-icon { font-size: 20px; height: 20px; width: 20px; }
+
+.perks {
+  list-style: none;
+  padding: 20px 0 0;
+  margin: 24px 0 0;
+  border-top: 1px solid var(--wini-line);
+  display: grid;
+  gap: 10px;
+}
+
+.perks li { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #555; }
+.perks mat-icon { color: var(--wini-gold-600); font-size: 20px; height: 20px; width: 20px; }
+
+/* ----- Panel chung ----- */
+.panel {
+  padding: 32px 36px;
+  background: #fff;
+  border-radius: var(--wini-radius-lg);
+  box-shadow: var(--wini-shadow);
+}
+
+.panel .wini-title { margin-bottom: 22px; font-size: 24px; }
+
+.detail {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) 2fr;
+  gap: 36px;
+}
+
+.detail-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.detail-table th { width: 45%; padding: 10px 0; color: var(--wini-muted); font-weight: 500; }
+.detail-table td { padding: 10px 0; font-weight: 600; }
+.detail-table tr + tr { border-top: 1px dashed var(--wini-line); }
+.detail-desc { font-size: 14px; line-height: 1.8; color: #444; margin: 0; }
+
+/* ----- Liên quan ----- */
+.related {
+  background: var(--wini-cream);
+  padding: 44px 0 20px;
+  margin-bottom: 40px;
+}
+
+.related .container-k { margin-bottom: 0; }
+
+/* ----- Đánh giá ----- */
+.rating {
+  display: grid;
+  grid-template-columns: 180px 1fr 1fr;
+  gap: 32px;
+  align-items: center;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--wini-line);
+}
+
+.rating-number {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.rating-number b {
+  font-size: 52px;
+  font-weight: 800;
+  line-height: 1;
+  background: var(--wini-gold-btn);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.rating-number > span { font-size: 14px; color: var(--wini-muted); }
+.rating-number small { font-size: 12px; color: var(--wini-muted); }
+
+.rating-progress-bars-star {
+  display: grid;
+  grid-template-columns: 44px 1fr 24px;
+  align-items: center;
+  gap: 10px;
+  margin: 6px 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.rating-progress-bars-star span { display: inline-flex; align-items: center; gap: 2px; }
+.rating-progress-bars-star mat-icon { color: var(--wini-star); font-size: 16px; height: 16px; width: 16px; }
+.rating-progress-bars-star small { color: var(--wini-muted); }
+
+.bar { height: 8px; border-radius: 999px; background: #f1ece0; overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: inherit; background: var(--wini-gold-btn); }
+
+.no-review { font-size: 13px; color: var(--wini-muted); margin: 0; }
+
+/* Quy định đánh giá (thay cho nút viết đánh giá) */
+.rating-policy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: #fbf8f0;
+}
+
+.rating-policy p { font-size: 13px; line-height: 1.6; color: #555; margin: 0; }
+.rating-policy .wini-btn { text-decoration: none; }
+.rating-policy .wini-btn mat-icon { font-size: 18px; height: 18px; width: 18px; }
+
+.policy-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #e4f4ea;
+  color: #2e8b57;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.policy-icon--gold { background: var(--wini-gold-btn); color: var(--wini-ink); }
+
+.comment {
+  display: flex;
+  gap: 14px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--wini-line);
+}
+
+.comment:last-child { border-bottom: none; }
+
+.avatar {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--wini-gold-btn);
+  color: var(--wini-ink);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.comment-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.comment--mine {
+  margin: 12px -16px 0;
+  padding: 18px 16px;
+  border-radius: 16px;
+  border-bottom: none;
+  background: #fffaf0;
+  box-shadow: inset 0 0 0 1px var(--wini-gold-300);
+}
+
+.mine-badge {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--wini-ink);
+  color: var(--wini-gold-200);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.buyer-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #2e8b57;
+}
+.buyer-badge mat-icon { font-size: 14px; height: 14px; width: 14px; }
+
+.edit-review {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--wini-gold-400);
+  background: #fff;
+  font-family: var(--wini-font);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--wini-gold-700);
+  cursor: pointer;
+}
+.edit-review:hover { background: var(--wini-gold-btn); color: var(--wini-ink); border-color: transparent; }
+.edit-review mat-icon { font-size: 15px; height: 15px; width: 15px; }
+
+.no-comment { font-size: 13px; color: var(--wini-muted); margin: 18px 0 0; }
+.comment-head small { color: var(--wini-muted); font-size: 12px; }
+.comment-body p { margin: 4px 0 0; font-size: 14px; color: #444; }
+
+@media (max-width: 900px) {
+  .product-content { grid-template-columns: 1fr; padding: 22px; }
+  .product-left { flex-direction: column-reverse; }
+  .product-left-small-img { flex-direction: row; }
+  .detail { grid-template-columns: 1fr; }
+  .rating { grid-template-columns: 1fr; }
+}

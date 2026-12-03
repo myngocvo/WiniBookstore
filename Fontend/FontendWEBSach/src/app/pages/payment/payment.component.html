@@ -1,0 +1,113 @@
+<div id="ment">
+  <app-header></app-header>
+  <div class="page-pay">
+    <div class="container-k">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a routerLink="/">Trang chủ</a><span class="crumb-sep">/</span>
+        <a routerLink="/cart">Giỏ hàng</a><span class="crumb-sep">/</span>
+        <b aria-current="page">Thanh toán</b>
+      </nav>
+      <h1 class="wini-title"><b>Thanh toán</b> đơn hàng</h1>
+
+      <div class="main-payment">
+        <div class="pay-left" appReveal="stagger">
+          <!-- Địa chỉ giao -->
+          <section class="panel">
+            <h2 class="panel-title"><span class="step">1</span>Địa chỉ giao hàng</h2>
+            <div class="addr-list" role="radiogroup" aria-label="Địa chỉ giao hàng">
+              <button type="button" class="addr-card" *ngFor="let a of addresses" role="radio"
+                [attr.aria-checked]="selectedAddress?.id === a.id" [class.active]="selectedAddress?.id === a.id"
+                (click)="selectAddress(a)">
+                <span class="addr-radio"></span>
+                <span class="addr-body">
+                  <span class="addr-top">
+                    <b>{{ a.receiver }}</b> · {{ a.phone }}
+                    <span class="addr-tag">{{ a.label }}</span>
+                    <span class="addr-default" *ngIf="a.isDefault">Mặc định</span>
+                  </span>
+                  <small>{{ fullAddress(a) }}</small>
+                </span>
+              </button>
+              <p class="muted" *ngIf="!addresses.length">{{ address || 'Bạn chưa có địa chỉ nhận hàng.' }}</p>
+            </div>
+            <button type="button" class="addr-manage" (click)="stranUser()">
+              <mat-icon>{{ addresses.length ? 'edit_location_alt' : 'add_location_alt' }}</mat-icon>
+              {{ addresses.length ? 'Quản lý sổ địa chỉ' : 'Thêm địa chỉ nhận hàng' }}
+            </button>
+          </section>
+
+          <!-- Mã giảm giá -->
+          <section class="panel">
+            <div class="panel-title-row">
+              <h2 class="panel-title"><span class="step">2</span>Chọn mã giảm giá</h2>
+              <button type="button" class="link-clear" *ngIf="selectedCoupon" (click)="clearVoucher()">Không dùng mã</button>
+            </div>
+            <mat-radio-group [(ngModel)]="selectedCoupon" class="coupon-radio-group">
+              <mat-radio-button *ngFor="let voucher of vouchers" [value]="voucher.id"
+                (change)="onPickVoucher(voucher)" class="coupon" [class.coupon--best]="voucher.id === bestVoucherId"
+                [class.coupon--selected]="selectedCoupon === voucher.id">
+                <span class="best-badge" *ngIf="voucher.id === bestVoucherId"><mat-icon>workspace_premium</mat-icon>Tốt nhất</span>
+                <div class="voucher-content">
+                  <span class="voucher-code">{{ voucher.id }}</span>
+                  <div class="voucher-percent">Giảm {{ voucher.percentDiscount }}%</div>
+                  <div class="voucher-save" *ngIf="discountFor(voucher) > 0">Tiết kiệm {{ discountFor(voucher) | number:'1.0-0' }}đ</div>
+                  <div class="voucher-details">
+                    <div>Tối đa {{ voucher.maxDiscount | number:'1.0-0' }}<sup>đ</sup> · HSD {{ voucher.dateEnd | date: 'dd/MM/yyyy' }}</div>
+                  </div>
+                  <div class="voucher-stock" [class.low]="isLowStock(voucher)">
+                    <div class="stock-bar"><i [style.width.%]="remainingPercent(voucher)"></i></div>
+                    <span>{{ isLowStock(voucher) ? 'Sắp hết · ' : '' }}Còn {{ voucher.quantity }}{{ voucher.issued ? '/' + voucher.issued : '' }} mã</span>
+                  </div>
+                </div>
+              </mat-radio-button>
+            </mat-radio-group>
+            <p class="muted" *ngIf="!vouchers.length">Hiện chưa có mã giảm giá khả dụng.</p>
+          </section>
+
+          <!-- Phương thức thanh toán -->
+          <section class="panel">
+            <h2 class="panel-title"><span class="step">3</span>Phương thức thanh toán</h2>
+            <mat-radio-group (change)="onPaymentMethodChange($event)" class="method-options">
+              <mat-radio-button [value]="'cash'" checked class="method">
+                <span class="method-label"><mat-icon>payments</mat-icon>Thanh toán khi nhận hàng</span>
+              </mat-radio-button>
+              <mat-radio-button [value]="'paypal'" class="method">
+                <span class="method-label"><mat-icon>account_balance_wallet</mat-icon>PayPal</span>
+              </mat-radio-button>
+            </mat-radio-group>
+          </section>
+        </div>
+
+        <!-- Tóm tắt đơn -->
+        <aside class="pay-right" appReveal="right" [revealDelay]="120">
+          <h2>Đơn hàng <small>({{ books.length }} sản phẩm)</small></h2>
+          <div class="order-item" *ngFor="let i of books">
+            <img [src]="i.image0" [alt]="i.title">
+            <div class="order-info">
+              <b>{{ i.title }}</b>
+              <small>{{ productsPrice[i.bookId] | number:'1.0-0' }}đ × {{ quantity[i.bookId] || 1 }}</small>
+            </div>
+            <span class="order-total">{{ ((quantity[i.bookId] || 1) * productsPrice[i.bookId]) | number:'1.0-0' }}<sup>đ</sup></span>
+          </div>
+
+          <div class="sum">
+            <div class="sum-row"><span>Tổng tiền sản phẩm</span><b>{{ totalmoney | number:'1.0-0' }}<sup>đ</sup></b></div>
+            <div class="sum-row"><span>Phí vận chuyển</span><b>20.000<sup>đ</sup></b></div>
+            <div class="sum-row"><span>Giảm giá</span><b class="discount">−{{ discountAmount | number:'1.0-0' }}<sup>đ</sup></b></div>
+            <div class="sum-row sum-row--total"><span>Tổng tiền</span><b>{{ calculateTotalAmount() | number:'1.0-0' }}<sup>đ</sup></b></div>
+          </div>
+
+          <div class="payment-button-section">
+            <button *ngIf="selectedPaymentMethod === 'cash'" class="wini-btn wini-btn--gold place-order" (click)="processOrder()">
+              Đặt hàng <mat-icon>arrow_forward</mat-icon>
+            </button>
+            <div *ngIf="selectedPaymentMethod === 'paypal'" class="paypal-button-container">
+              <div id="paypal-button"></div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+  <app-footer></app-footer>
+</div>

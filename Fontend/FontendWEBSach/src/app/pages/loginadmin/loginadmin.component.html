@@ -1,0 +1,76 @@
+<div class="topComponent">
+  <div class="wrap">
+    <div class="main">
+      <input type="checkbox" id="chk" aria-hidden="true">
+
+      <!-- ĐĂNG NHẬP -->
+      <div class="login">
+        <form (ngSubmit)="login()" autocomplete="on">
+          <label for="chk" aria-hidden="true">Đăng nhập</label>
+          <input type="email" name="email" placeholder="Email" [(ngModel)]="DataLogin.email" autocomplete="username" required>
+          <div class="pass-field">
+            <input [type]="showPass ? 'text' : 'password'" name="pswd" placeholder="Mật khẩu" [(ngModel)]="DataLogin.password" autocomplete="current-password" required>
+            <span class="eye" (click)="showPass = !showPass" [title]="showPass ? 'Ẩn mật khẩu' : 'Hiện mật khẩu'">{{ showPass ? '🙈' : '👁' }}</span>
+          </div>
+          <p class="msg err" *ngIf="loginError">{{ loginError }}</p>
+          <p class="msg ok" *ngIf="loginInfo && !loginError">{{ loginInfo }}</p>
+          <button type="submit" [disabled]="loading">{{ loading ? 'Đang xử lý...' : 'Đăng nhập' }}</button>
+        </form>
+      </div>
+
+      <!-- QUÊN MẬT KHẨU -->
+      <div class="forgetPass">
+        <label for="chk" aria-hidden="true">Quên mật khẩu?</label>
+
+        <form *ngIf="step === 'email'" (ngSubmit)="sendOtp()">
+          <input type="email" name="femail" [(ngModel)]="DataForget.email" placeholder="Nhập Email để nhận OTP" required>
+          <button type="submit" [disabled]="loading">{{ loading ? 'Đang gửi...' : 'Gửi OTP' }}</button>
+        </form>
+
+        <form *ngIf="step === 'otp'" (ngSubmit)="verifyOtp()">
+          <p class="hint">Nhập mã OTP gồm 6 số gửi tới <b>{{ DataForget.email }}</b></p>
+          <div class="otp-container" (paste)="onOtpPaste($event)">
+            <input *ngFor="let d of otp; let i = index" [id]="'otp-' + i" type="text" inputmode="numeric" maxlength="1"
+                   [name]="'otp' + i" [value]="otp[i]" (input)="onOtpInput($event, i)" (keydown)="onOtpKeydown($event, i)" autocomplete="off">
+          </div>
+          <button type="submit" [disabled]="loading || otp.join('').length !== 6">Xác thực OTP</button>
+          <p class="hint link">
+            <a *ngIf="resendIn <= 0" (click)="sendOtp()">Gửi lại mã</a>
+            <span *ngIf="resendIn > 0">Gửi lại sau {{ resendIn }}s</span>
+          </p>
+        </form>
+
+        <form *ngIf="step === 'reset'" (ngSubmit)="resetPassword()">
+          <input type="password" name="newPassword" [(ngModel)]="newPassword" placeholder="Nhập mật khẩu mới" autocomplete="new-password" required>
+          <input type="password" name="confirmPassword" [(ngModel)]="confirmPassword" placeholder="Nhập lại mật khẩu" autocomplete="new-password" required>
+          <button type="submit" [disabled]="loading">Đặt lại mật khẩu</button>
+        </form>
+
+        <p class="msg" [class.err]="messageType === 'err'" [class.ok]="messageType === 'ok'" *ngIf="message">{{ message }}</p>
+        <p class="hint link" *ngIf="step !== 'email'"><a (click)="backToLogin()">← Về đăng nhập</a></p>
+      </div>
+    </div>
+
+    <!-- KHUNG DEMO -->
+    <aside class="demo" *ngIf="isDemo">
+      <h3>🔑 Tài khoản demo</h3>
+      <div class="acc" *ngFor="let a of demoAccounts" (click)="fillAccount(a)" title="Bấm để điền sẵn">
+        <b>{{ a.role }}</b>
+        <div>Email: <code>{{ a.email }}</code></div>
+        <div>Mật khẩu: <code>{{ a.password }}</code></div>
+        <small>{{ a.note }}</small>
+      </div>
+      <h3>📩 Quên mật khẩu / OTP</h3>
+      <ol>
+        <li>Bấm <i>Quên mật khẩu?</i>, nhập email trên (vd. <code>admin&#64;wini.vn</code>).</li>
+        <li>Mã OTP 6 số hiện ở đây và trong thông báo (email không gửi thật).</li>
+        <li>Nhập OTP rồi đặt mật khẩu mới.</li>
+      </ol>
+      <div class="otp-demo" *ngIf="demoOtp">
+        Mã OTP hiện tại: <code>{{ demoOtp }}</code>
+        <button type="button" (click)="fillDemoOtp()">Điền tự động</button>
+      </div>
+      <small class="reset">Đặt lại dữ liệu demo: thêm <code>?resetMock</code> vào URL.</small>
+    </aside>
+  </div>
+</div>

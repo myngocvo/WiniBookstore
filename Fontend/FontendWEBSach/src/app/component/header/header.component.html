@@ -1,0 +1,80 @@
+<div class="header" [ngClass]="{'header-no-zindex': isModalVisible}">
+    <div class="header-inner">
+        <!-- Logo -->
+        <div class="logo-container">
+            <img src="assets/logo-gold.png" alt="Wini BookStore" class="logo" routerLink="">
+        </div>
+
+        <!-- Navigation -->
+        <nav class="nav-bar">
+            <button class="nav-item" routerLink="" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Trang chủ</button>
+            <button class="nav-item" routerLink="/shop" routerLinkActive="active">Sách</button>
+            <app-map *ngIf="isMapModalVisible" (closeModalEvent)="isMapModalVisible = false"></app-map>
+            <button class="nav-item" routerLink="/about" routerLinkActive="active">Thông tin</button>
+        </nav>
+
+        <!-- Search -->
+        <form class="search-container" role="search" autocomplete="off" (submit)="$event.preventDefault(); submitSearch()">
+            <mat-icon class="search-lead">menu_book</mat-icon>
+            <!-- type=search + name riêng + autocomplete=off để trình duyệt không tự điền tài khoản vào đây -->
+            <input type="search" class="search-input" name="wini-book-search" autocomplete="off" spellcheck="false"
+                placeholder="Tìm sách, tác giả, thể loại..." [(ngModel)]="query" (ngModelChange)="search()"
+                (focus)="onFocus()" (keydown)="onKeydown($event)" aria-label="Tìm kiếm sách"
+                [attr.aria-expanded]="showDropdown" aria-controls="search-results">
+            <button type="button" class="search-clear" *ngIf="query" (click)="clearSearch()" aria-label="Xoá từ khoá">
+                <mat-icon>close</mat-icon>
+            </button>
+            <button type="submit" class="search-btn" aria-label="Tìm kiếm">
+                <mat-icon>search</mat-icon>
+            </button>
+
+            <div class="dropdown" id="search-results" *ngIf="showDropdown" role="listbox">
+                <ng-container *ngIf="results.length; else noResult">
+                    <span class="dropdown-head">Sách phù hợp</span>
+                    <button type="button" class="dropdown-item" *ngFor="let b of results; let i = index" role="option"
+                        [class.active]="i === activeIndex" (mouseenter)="activeIndex = i" (click)="openBook(b)">
+                        <img [src]="b.image0" alt="">
+                        <span class="di-text">
+                            <b>{{ b.title }}</b>
+                            <small>{{ b.authorName }} · {{ b.categoryName }}</small>
+                        </span>
+                        <span class="di-price">{{ salePrice(b) | number:'1.0-0' }}đ</span>
+                    </button>
+                    <button type="button" class="dropdown-all" (click)="submitSearch()">
+                        Xem tất cả {{ totalMatches }} kết quả cho “{{ query.trim() }}” <mat-icon>arrow_forward</mat-icon>
+                    </button>
+                </ng-container>
+                <ng-template #noResult>
+                    <div class="dropdown-empty">
+                        <mat-icon>search_off</mat-icon>
+                        <span>Không tìm thấy sách cho “{{ query.trim() }}”</span>
+                    </div>
+                </ng-template>
+            </div>
+        </form>
+
+        <!-- Actions -->
+        <div class="actions-container">
+            <button class="action-item" title="Thông báo" aria-label="Thông báo">
+                <mat-icon>notifications_none</mat-icon>
+            </button>
+            <button class="action-item" title="Giỏ hàng" aria-label="Giỏ hàng" (click)="Cart()">
+                <mat-icon>shopping_bag</mat-icon>
+            </button>
+            <button class="action-item action-account" [class.logged]="me" [title]="me ? me.name : 'Đăng nhập'" (click)="statusLogin()">
+                <ng-container *ngIf="me; else guest">
+                    <span class="avatar">
+                        <img *ngIf="me.avatar && !avatarBroken" [src]="me.avatar" alt="" (error)="avatarBroken = true">
+                        <mat-icon *ngIf="!me.avatar || avatarBroken">person</mat-icon>
+                    </span>
+                    <span class="account-name">{{ me.short }}</span>
+                </ng-container>
+                <ng-template #guest>
+                    <mat-icon>person_outline</mat-icon>
+                    <span>Đăng nhập</span>
+                </ng-template>
+            </button>
+            <app-modal *ngIf="isModalVisible" (closeModalEvent)="isModalVisible = false"></app-modal>
+        </div>
+    </div>
+</div>

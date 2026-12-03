@@ -1,0 +1,171 @@
+<app-header></app-header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy" appReveal="stagger">
+      <span class="hero-eyebrow">Wini BookStore</span>
+      <h1>Mỗi trang sách<br><span>một thế giới mới</span></h1>
+      <p>Văn học Việt Nam, kinh tế, kỹ năng sống, ngoại ngữ và những truyện dài tuổi thơ — tuyển chọn cho người yêu sách.</p>
+      <div class="hero-actions">
+        <button class="wini-btn wini-btn--gold" routerLink="/shop">
+          Khám phá sách <mat-icon>arrow_forward</mat-icon>
+        </button>
+        <button class="wini-btn wini-btn--dark-ghost" (click)="scrollTo('categories')">Xem thể loại</button>
+      </div>
+      <div class="hero-stats">
+        <div><b>{{ suggestCount }}</b><span>Đầu sách</span></div>
+        <div><b>{{ averageRating | number:'1.1-1' }}★</b><span>Đánh giá trung bình</span></div>
+        <div><b>{{ categories.length }}</b><span>Thể loại</span></div>
+      </div>
+    </div>
+
+    <div class="hero-shelf" appReveal="right" [revealDelay]="200">
+      <div class="hero-glow"></div>
+      <div *ngFor="let b of heroBooks; let i = index" [class]="'hero-book hero-book--' + i"
+        (click)="openBook(b)" [title]="b.title">
+        <img [src]="b.image0" [alt]="b.title">
+      </div>
+      <div class="hero-stand"></div>
+    </div>
+  </div>
+  <svg class="hero-tear" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,60 L0,28 L40,34 L85,22 L130,31 L170,18 L220,30 L260,24 L310,36 L350,20 L400,29 L445,17 L490,30 L540,23 L585,35 L630,19 L680,28 L720,21 L770,33 L810,18 L860,30 L905,24 L950,35 L995,20 L1040,29 L1085,16 L1130,31 L1175,22 L1220,34 L1265,19 L1310,28 L1355,21 L1400,32 L1440,24 L1440,60 Z" />
+  </svg>
+</section>
+
+<!-- Dải thể loại chạy ngang -->
+<div class="genre-strip">
+  <div class="genre-track">
+    <ng-container *ngFor="let loop of [0, 1]">
+      <span class="genre-slogan">Hàng nghìn tựa sách — một điểm đến</span>
+      <button class="genre-pill" *ngFor="let c of categories; let i = index" (click)="navigateToCategory(c.id)">
+        <mat-icon [style.color]="categoryStyle(i).color">{{ categoryStyle(i).icon }}</mat-icon>{{ c.name }}
+      </button>
+    </ng-container>
+  </div>
+</div>
+
+<main class="home">
+  <!-- ============ DANH MỤC NỔI BẬT ============ -->
+  <section class="container-k featured-cats" id="categories">
+    <div class="featured-cats-head" appReveal="left">
+      <h2 class="wini-title"><b>Danh mục</b><br>nổi bật</h2>
+      <span class="featured-cats-sub">{{ categories.length }} thể loại</span>
+    </div>
+    <div class="cat-grid" appReveal="stagger">
+      <button class="cat-card" *ngFor="let c of categories; let i = index" (click)="navigateToCategory(c.id)">
+        <span class="cat-icon" [style.background]="categoryStyle(i).tint" [style.color]="categoryStyle(i).color">
+          <mat-icon>{{ categoryStyle(i).icon }}</mat-icon>
+        </span>
+        <span class="cat-text">
+          <b>{{ c.name }}</b>
+          <small>Mua ngay <mat-icon>chevron_right</mat-icon></small>
+        </span>
+      </button>
+    </div>
+  </section>
+
+  <!-- Thanh ưu đãi trong ngày -->
+  <section class="container-k">
+    <div class="offer-bar" appReveal="zoom">
+      <mat-icon class="offer-fire">local_fire_department</mat-icon>
+      <span>Ưu đãi trong ngày — nhập mã <b>WINI10</b> giảm 10%. Kết thúc sau:</span>
+      <span class="offer-time">
+        <span><b>{{ countdown.h }}</b><small>Giờ</small></span>
+        <span><b>{{ countdown.m }}</b><small>Phút</small></span>
+        <span><b>{{ countdown.s }}</b><small>Giây</small></span>
+      </span>
+    </div>
+  </section>
+
+  <!-- ============ SẢN PHẨM NỔI BẬT (dải vàng) ============ -->
+  <section class="container-k" id="featured">
+    <div class="wini-section-head" appReveal>
+      <h2 class="wini-title"><b>Sản phẩm</b> nổi bật</h2>
+      <span class="head-note">Được độc giả chấm 5★ · <a class="wini-view-all" routerLink="/shop">Xem tất cả sách <mat-icon>chevron_right</mat-icon></a></span>
+    </div>
+  </section>
+  <section class="gold-band">
+    <div class="container-k">
+      <app-productslist variant="cart" [products]="bookfull" [loadedBooksCount]="lenghtBook" [pageSize]="pageSize"
+        [page]="page" (pageChange)="onPageChange($event)"></app-productslist>
+      <div class="gold-watermark">Wini BookStore</div>
+    </div>
+  </section>
+
+  <!-- Banner đen -->
+  <section class="container-k">
+    <div class="dark-banner" appReveal="zoom">
+      <mat-icon class="dark-banner-icon">menu_book</mat-icon>
+      <div>
+        <h3>Đọc sách hay — sống một đời hay.</h3>
+        <p>Văn học · Kinh tế · Kỹ năng sống · Ngoại ngữ · Truyện thiếu niên</p>
+      </div>
+      <mat-icon class="dark-banner-icon dark-banner-icon--flip">menu_book</mat-icon>
+    </div>
+  </section>
+
+  <!-- ============ TÁC GIẢ ============ -->
+  <section class="container-k">
+    <app-author-card></app-author-card>
+  </section>
+
+  <!-- ============ GỢI Ý (nền kem) ============ -->
+  <section class="cream-band">
+    <div class="container-k">
+      <div class="wini-section-head" appReveal>
+        <h2 class="wini-title"><b>Gợi ý</b> cho bạn</h2>
+        <a class="wini-view-all" routerLink="/shop">Xem tất cả sách <mat-icon>chevron_right</mat-icon></a>
+      </div>
+      <app-productslist variant="arrow" [products]="booksuggest" [loadedBooksCount]="suggestCount" [pageSize]="10"
+        [page]="suggestPage" (pageChange)="onSuggestPageChange($event)"></app-productslist>
+    </div>
+  </section>
+
+  <!-- Banner khuyến mãi xám -->
+  <section class="container-k">
+    <div class="promo-banner" appReveal="zoom">
+      <img class="promo-shelf" src="assets/banner/backtoschool.png" alt="">
+      <div class="promo-copy">
+        <h3>Giảm đến 20%<br>cho tủ sách nhà bạn</h3>
+        <p>Nhập mã <b>SACHHAY20</b> khi thanh toán</p>
+        <button class="wini-btn wini-btn--gold" (click)="scrollTo('featured')">Mua ngay</button>
+      </div>
+      <div class="promo-books">
+        <img *ngFor="let b of heroBooks.slice(0, 2)" [src]="b.image0" [alt]="b.title" (click)="openBook(b)">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ĐÁNH GIÁ ============ -->
+  <section class="cream-band reviews-band" *ngIf="reviews.length">
+    <div class="container-k reviews">
+      <div class="rating-box" appReveal="left">
+        <b>{{ averageRating | number:'1.1-1' }}</b>
+        <div>
+          <span class="rating-label">Đánh giá trung bình</span>
+          <span class="stars">
+            <mat-icon *ngFor="let s of starsOf(averageRating)">{{ s ? 'star' : 'star_border' }}</mat-icon>
+          </span>
+          <small>{{ reviews.length }} nhận xét từ độc giả</small>
+        </div>
+      </div>
+      <button class="round-nav" (click)="moveReviews(-1)" aria-label="Trước"><mat-icon>chevron_left</mat-icon></button>
+      <div class="review-list" appReveal="stagger">
+        <article class="review-card" *ngFor="let r of visibleReviews">
+          <span class="review-avatar">{{ initials(r.customerName) }}</span>
+          <b>{{ r.customerName }}</b>
+          <small>{{ r.bookTitle }}</small>
+          <p>“{{ r.comment }}”</p>
+          <span class="stars stars--sm">
+            <mat-icon *ngFor="let s of starsOf(r.rating)">{{ s ? 'star' : 'star_border' }}</mat-icon>
+          </span>
+        </article>
+      </div>
+      <button class="round-nav" (click)="moveReviews(1)" aria-label="Sau"><mat-icon>chevron_right</mat-icon></button>
+    </div>
+  </section>
+</main>
+
+<app-footer></app-footer>

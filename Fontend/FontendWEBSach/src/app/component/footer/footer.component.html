@@ -1,0 +1,72 @@
+<footer class="footer">
+    <!-- Đăng ký nhận tin (Mailchimp) -->
+    <section class="newsletter" appReveal>
+        <h2>Đăng ký nhận bản tin</h2>
+        <p>Nhận thông tin sách mới, ưu đãi độc quyền và các bộ sưu tập sắp ra mắt từ Wini BookStore.</p>
+        <div id="mc_embed_shell">
+            <div id="mc_embed_signup">
+                <form
+                    action="https://gmail.us13.list-manage.com/subscribe/post?u=d939932e39ca2422a1c770ff1&amp;id=281db119a6&amp;f_id=009b34e2f0"
+                    method="post" id="mc-embedded-subscribe-form" name="mc-embedded-subscribe-form" class="validate newsletter-form"
+                    target="_blank">
+                    <div id="mc_embed_signup_scroll" class="newsletter-row">
+                        <label for="mce-EMAIL" class="sr-only">Địa chỉ e-mail</label>
+                        <input type="email" name="EMAIL" class="required email" id="mce-EMAIL" required=""
+                            placeholder="Nhập e-mail của bạn" value="">
+                        <div aria-hidden="true" style="position: absolute; left: -5000px;">
+                            <input type="text" name="b_d939932e39ca2422a1c770ff1_281db119a6" tabindex="-1" value="">
+                        </div>
+                        <input type="submit" name="subscribe" id="mc-embedded-subscribe" class="newsletter-btn" value="Đăng ký">
+                    </div>
+                    <div id="mce-responses" class="clear foot">
+                        <div class="response" id="mce-error-response" style="display: none;"></div>
+                        <div class="response" id="mce-success-response" style="display: none;"></div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <div class="footer-cols" appReveal="stagger">
+        <div class="footer-brand">
+            <img src="assets/logo-gold.png" alt="Wini BookStore" class="footer-logo">
+            <p><mat-icon>location_on</mat-icon>578 Đường Nguyễn Duy, phường 10, Quận 8, TP. Hồ Chí Minh</p>
+            <p><mat-icon>phone</mat-icon>0930 232 555</p>
+            <p><mat-icon>mail</mat-icon>cskh@winibookstore.vn</p>
+            <div class="social-icons">
+                <button class="icon-btn" aria-label="Facebook"><img src="assets/footer/fb-icon.png" alt=""></button>
+                <button class="icon-btn" aria-label="Instagram"><img src="assets/footer/ig-icon.png" alt=""></button>
+                <button class="icon-btn" aria-label="YouTube"><img src="assets/footer/yt-icon.png" alt=""></button>
+                <button class="icon-btn" aria-label="Twitter"><img src="assets/footer/t-icon.png" alt=""></button>
+                <button class="icon-btn" aria-label="Pinterest"><img src="assets/footer/pr-icon.png" alt=""></button>
+            </div>
+        </div>
+
+        <div class="footer-col">
+            <h4>Khám phá</h4>
+            <a routerLink="/">Trang chủ</a>
+            <a routerLink="/shop">Tất cả sách</a>
+            <a routerLink="/cart">Giỏ hàng</a>
+            <a routerLink="/user">Tài khoản</a>
+            <a routerLink="/about">Về Wini BookStore</a>
+        </div>
+        <div class="footer-col">
+            <h4>Hỗ trợ khách hàng</h4>
+            <a routerLink="/about" fragment="hoi-dap">Liên hệ</a>
+            <a routerLink="/about" fragment="chi-nhanh">Hệ thống chi nhánh</a>
+            <a routerLink="/about" fragment="dich-vu">Dịch vụ</a>
+        </div>
+        <div class="footer-col">
+            <h4>Chính sách</h4>
+            <a routerLink="/about" fragment="chinh-sach">Giao hàng & thanh toán</a>
+            <a routerLink="/about" fragment="chinh-sach">Đổi trả</a>
+            <a routerLink="/about" fragment="hoi-dap">Câu hỏi thường gặp</a>
+        </div>
+        <app-map *ngIf="isMapModalVisible" (closeModalEvent)="isMapModalVisible = false"></app-map>
+    </div>
+
+    <div class="footer-bottom">
+        <span>© {{ year }} Wini BookStore. Đã đăng ký bản quyền.</span>
+        <img src="assets/footer/logopay.png" alt="Phương thức thanh toán" class="pay-logo">
+    </div>
+</footer>

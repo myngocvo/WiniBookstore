@@ -1,0 +1,310 @@
+<app-header></app-header>
+<div class="page-user">
+  <div class="main user">
+    <!-- ===== Cột trái ===== -->
+    <aside class="left-user" appReveal="left">
+      <div class="info-user">
+        <div class="img-user" (click)="selectImage()" title="Đổi ảnh đại diện">
+          <img *ngIf="avatar && !avatarBroken; else noPhoto" class="avatar-img" [src]="avatar" alt="Ảnh đại diện" (error)="avatarBroken = true">
+          <ng-template #noPhoto>
+            <span class="avatar-fallback"><mat-icon>person</mat-icon></span>
+          </ng-template>
+          <span class="avatar-edit"><mat-icon>photo_camera</mat-icon></span>
+          <input type="file" id="file-input" (change)="onSelect($event)" accept="image/*" style="display: none;">
+        </div>
+        <h3 class="user-name">{{ getCustomer?.fullName }}</h3>
+        <span class="user-phone">{{ getCustomer?.phone }}</span>
+      </div>
+
+      <nav class="menu-user">
+        <button class="menu-list" [class.selected]="selectedMenuItem === 'hoSo'"
+          (click)="selectMenuItem('hoSo'); showPage('hoSo')">
+          <mat-icon>person_outline</mat-icon> Hồ sơ
+        </button>
+        <button class="menu-list" [class.selected]="selectedMenuItem === 'diaChi'"
+          (click)="selectMenuItem('diaChi'); showPage('diaChi')">
+          <mat-icon>location_on</mat-icon> Địa chỉ
+        </button>
+        <button class="menu-list" [class.selected]="selectedMenuItem === 'doiMatKhau'"
+          (click)="selectMenuItem('doiMatKhau'); showPage('doiMatKhau')">
+          <mat-icon>lock_outline</mat-icon> Đổi mật khẩu
+        </button>
+        <button class="menu-list" [class.selected]="selectedMenuItem === 'donHang'"
+          (click)="selectMenuItem('donHang'); showPage('donHang')">
+          <mat-icon>receipt_long</mat-icon> Đơn hàng
+        </button>
+        <button class="menu-list menu-logout" (click)="selectMenuItem('dangxuat'); logout()">
+          <mat-icon>logout</mat-icon> Đăng xuất
+        </button>
+      </nav>
+    </aside>
+
+    <!-- ===== Cột phải ===== -->
+    <section class="right-user" *ngIf="getCustomer">
+      <!-- Hồ sơ -->
+      <div class="panel" *ngIf="currentPage === 'hoSo'">
+        <h2 class="wini-title"><b>Hồ sơ</b> của tôi</h2>
+        <p class="panel-sub">Quản lý thông tin cá nhân để bảo mật tài khoản.</p>
+        <div class="form-grid">
+          <label class="field">
+            <span>Tên người dùng</span>
+            <input [(ngModel)]="getCustomer.fullName" placeholder="Họ và tên">
+          </label>
+          <label class="field">
+            <span>Số điện thoại</span>
+            <input [(ngModel)]="getCustomer.phone" placeholder="Số điện thoại">
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input [(ngModel)]="getCustomer.email" placeholder="Email">
+          </label>
+          <div class="field">
+            <span>Ngày sinh</span>
+            <div class="date-input">
+              <input placeholder="MM/DD/YYYY" [(ngModel)]="getCustomer.birthday" [matDatepicker]="datepicker">
+              <mat-datepicker-toggle [for]="datepicker"></mat-datepicker-toggle>
+              <mat-datepicker #datepicker (dateChange)="onDateChange($event)">
+                <mat-datepicker-actions>
+                  <button mat-button matDatepickerCancel>Huỷ</button>
+                  <button mat-raised-button color="primary" matDatepickerApply>Chọn</button>
+                </mat-datepicker-actions>
+              </mat-datepicker>
+            </div>
+          </div>
+          <div class="field field--full">
+            <span>Giới tính</span>
+            <mat-radio-group class="radio-spacing" [(ngModel)]="gender">
+              <mat-radio-button value="nam">Nam</mat-radio-button>
+              <mat-radio-button value="nữ">Nữ</mat-radio-button>
+              <mat-radio-button value="khác">Khác</mat-radio-button>
+            </mat-radio-group>
+          </div>
+        </div>
+        <button class="wini-btn wini-btn--gold save-button" (click)="updateprofile()">Lưu thay đổi</button>
+      </div>
+
+      <!-- Địa chỉ -->
+      <div class="panel" *ngIf="currentPage === 'diaChi'">
+        <div class="panel-head">
+          <div>
+            <h2 class="wini-title"><b>Sổ</b> địa chỉ</h2>
+            <p class="panel-sub">Lưu nhiều địa chỉ nhận hàng. Địa chỉ <b>mặc định</b> được chọn sẵn khi thanh toán.</p>
+          </div>
+          <button class="wini-btn wini-btn--gold" *ngIf="!editingAddress" (click)="startAddAddress()">
+            <mat-icon>add_location_alt</mat-icon> Thêm địa chỉ mới
+          </button>
+        </div>
+
+        <!-- Form thêm / sửa -->
+        <div class="address-form" *ngIf="editingAddress as a">
+          <h3>{{ isNewAddress ? 'Thêm địa chỉ mới' : 'Sửa địa chỉ' }}</h3>
+          <div class="form-grid">
+            <label class="field">
+              <span>Tên người nhận</span>
+              <input [(ngModel)]="a.receiver" placeholder="Họ và tên người nhận">
+            </label>
+            <label class="field">
+              <span>Số điện thoại</span>
+              <input [(ngModel)]="a.phone" placeholder="VD: 0912345678" inputmode="tel">
+            </label>
+            <label class="field">
+              <span>Tỉnh / Thành phố</span>
+              <input [(ngModel)]="a.province" placeholder="VD: Hồ Chí Minh">
+            </label>
+            <label class="field">
+              <span>Quận / Huyện</span>
+              <input [(ngModel)]="a.district" placeholder="VD: Quận 1">
+            </label>
+            <label class="field">
+              <span>Phường / Xã</span>
+              <input [(ngModel)]="a.ward" placeholder="VD: Phường Bến Nghé">
+            </label>
+            <label class="field">
+              <span>Số nhà, tên đường</span>
+              <input [(ngModel)]="a.street" placeholder="VD: 12 Lê Lợi">
+            </label>
+            <div class="field">
+              <span>Loại địa chỉ</span>
+              <div class="label-pills">
+                <button type="button" *ngFor="let l of addressLabels" [class.active]="a.label === l" (click)="a.label = l">
+                  <mat-icon>{{ l === 'Nhà riêng' ? 'home' : l === 'Văn phòng' ? 'apartment' : 'place' }}</mat-icon>{{ l }}
+                </button>
+              </div>
+            </div>
+            <div class="field field--check">
+              <mat-checkbox [(ngModel)]="a.isDefault" [disabled]="isNewAddress && !addresses.length">Đặt làm địa chỉ mặc định</mat-checkbox>
+            </div>
+          </div>
+          <p class="preview" *ngIf="fullAddress(a)"><mat-icon>location_on</mat-icon>{{ fullAddress(a) }}</p>
+          <div class="form-actions">
+            <button class="wini-btn wini-btn--ghost" (click)="cancelEditAddress()">Huỷ</button>
+            <button class="wini-btn wini-btn--gold" (click)="saveAddress()">{{ isNewAddress ? 'Thêm địa chỉ' : 'Lưu thay đổi' }}</button>
+          </div>
+        </div>
+
+        <!-- Danh sách -->
+        <div class="address-list" appReveal="stagger">
+          <article class="address-card" *ngFor="let a of addresses" [class.is-default]="a.isDefault">
+            <span class="address-icon"><mat-icon>{{ a.label === 'Nhà riêng' ? 'home' : a.label === 'Văn phòng' ? 'apartment' : 'place' }}</mat-icon></span>
+            <div class="address-body">
+              <div class="address-top">
+                <b>{{ a.receiver }}</b>
+                <span class="sep"></span>
+                <span>{{ a.phone }}</span>
+                <span class="address-label">{{ a.label }}</span>
+                <span class="address-default" *ngIf="a.isDefault"><mat-icon>check_circle</mat-icon>Mặc định</span>
+              </div>
+              <p>{{ fullAddress(a) }}</p>
+            </div>
+            <div class="address-actions">
+              <button class="link-btn" (click)="startEditAddress(a)"><mat-icon>edit</mat-icon>Sửa</button>
+              <button class="link-btn danger" (click)="deleteAddress(a)"><mat-icon>delete_outline</mat-icon>Xoá</button>
+              <button class="wini-btn wini-btn--ghost btn-sm" *ngIf="!a.isDefault" (click)="setDefaultAddress(a)">Đặt làm mặc định</button>
+            </div>
+          </article>
+
+          <div class="empty" *ngIf="!addresses.length && !editingAddress">
+            <mat-icon>location_off</mat-icon>
+            <p>Bạn chưa có địa chỉ nhận hàng nào.</p>
+            <button class="wini-btn wini-btn--gold" (click)="startAddAddress()">Thêm địa chỉ đầu tiên</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Đổi mật khẩu -->
+      <div class="panel" *ngIf="currentPage === 'doiMatKhau'">
+        <h2 class="wini-title"><b>Đổi</b> mật khẩu</h2>
+        <p class="panel-sub">Mật khẩu nên có ít nhất 8 ký tự.</p>
+        <div class="form-grid form-grid--single">
+          <label class="field">
+            <span>Mật khẩu hiện tại</span>
+            <input type="password" [(ngModel)]="Dataupdatepassword.passwordODL" placeholder="Nhập mật khẩu hiện tại">
+          </label>
+          <label class="field">
+            <span>Mật khẩu mới</span>
+            <input type="password" [(ngModel)]="Dataupdatepassword.password" placeholder="Nhập mật khẩu mới">
+          </label>
+          <label class="field">
+            <span>Nhập lại mật khẩu</span>
+            <input type="password" [(ngModel)]="Dataupdatepassword.passwordconfirm" placeholder="Nhập lại mật khẩu mới">
+          </label>
+        </div>
+        <button class="wini-btn wini-btn--gold save-button" (click)="Updatepass()">Cập nhật mật khẩu</button>
+      </div>
+
+      <!-- Đơn hàng -->
+      <div class="panel" *ngIf="currentPage === 'donHang'">
+        <h2 class="wini-title"><b>Đơn hàng</b> của tôi</h2>
+        <div class="order-tabs">
+          <button *ngFor="let t of orderTabs" [class.active]="activeOrderTab === t.status"
+            (click)="activeOrderTab = t.status; StatusBill(t.status)">
+            {{ t.label }}<span class="tab-count" *ngIf="orderCounts[t.status]">{{ orderCounts[t.status] }}</span>
+          </button>
+        </div>
+
+        <article class="content-order" *ngFor="let bill of bills" [ngClass]="statusClass(bill)">
+          <!-- Đầu thẻ -->
+          <div class="order-head">
+            <div class="order-meta">
+              <span class="order-id">Mã đơn <b>{{ bill.id }}</b></span>
+              <span class="order-date"><mat-icon>event</mat-icon>{{ bill.billDate | date: 'dd/MM/yyyy HH:mm' }}</span>
+              <span class="order-date"><mat-icon>menu_book</mat-icon>{{ billItemCount(bill) }} cuốn</span>
+            </div>
+            <span class="status-pill">{{ bill.status }}</span>
+          </div>
+
+          <!-- Tiến trình -->
+          <ol class="order-steps" *ngIf="!isCancelled(bill)">
+            <li *ngFor="let st of orderSteps; let i = index" [class.done]="i <= stepIndex(bill)" [class.current]="i === stepIndex(bill)">
+              <span class="step-dot"><mat-icon>{{ i < stepIndex(bill) ? 'check' : st.icon }}</mat-icon></span>
+              <span class="step-label">{{ st.label }}</span>
+            </li>
+          </ol>
+          <div class="cancel-note" *ngIf="isCancelled(bill)">
+            <mat-icon>cancel</mat-icon>
+            <div><b>Đơn hàng đã huỷ</b><span>{{ bill.cancelReason || 'Đơn hàng đã được huỷ.' }}</span></div>
+          </div>
+
+          <!-- Sách trong đơn -->
+          <div class="content-order-top" *ngFor="let detail of bill.orderDetails">
+            <img [src]="detail.bookImage" alt="" (click)="openOrderBook(detail)">
+            <div class="content-order-top-right">
+              <div class="product-name" (click)="openOrderBook(detail)">{{ detail.title || detail.bookId }}</div>
+              <small>{{ (detail.unitPrice / (detail.quantity || 1)) | number:'1.0-0' }}đ × {{ detail.quantity }}</small>
+            </div>
+            <div class="line-right">
+              <b class="line-total">{{ detail.unitPrice | number:'1.0-0' }}<sup>đ</sup></b>
+              <!-- Chỉ đơn đã hoàn thành mới được đánh giá -->
+              <ng-container *ngIf="activeOrderTab === 'Đã Giao'">
+                <button class="review-btn" *ngIf="myReviews[detail.bookId] === null" (click)="openReview(detail)">
+                  <mat-icon>rate_review</mat-icon>Viết đánh giá
+                </button>
+                <span class="reviewed" *ngIf="myReviews[detail.bookId]">
+                  <span class="reviewed-stars"><mat-icon>star</mat-icon>{{ myReviews[detail.bookId].rating }}</span>
+                  Đã đánh giá
+                  <button class="link-btn" (click)="openReview(detail)"><mat-icon>edit</mat-icon>Sửa</button>
+                </span>
+              </ng-container>
+            </div>
+          </div>
+
+          <!-- Thông tin giao hàng & thanh toán -->
+          <div class="order-info">
+            <div class="info-item">
+              <mat-icon>person_pin_circle</mat-icon>
+              <div>
+                <small>Người nhận</small>
+                <b>{{ bill.receiverName || bill.customerName }} · {{ bill.receiverPhone || bill.phoneNumber }}</b>
+                <span>{{ bill.address }}</span>
+              </div>
+            </div>
+            <div class="info-item">
+              <mat-icon>{{ paymentInfo(bill).icon }}</mat-icon>
+              <div>
+                <small>Thanh toán</small>
+                <b>{{ paymentInfo(bill).method }}</b>
+                <span class="pay-badge" [class.paid]="paymentInfo(bill).paid">{{ paymentInfo(bill).status }}</span>
+              </div>
+            </div>
+            <div class="info-item info-item--full" *ngIf="bill.note">
+              <mat-icon>sticky_note_2</mat-icon>
+              <div><small>Ghi chú</small><span>{{ bill.note }}</span></div>
+            </div>
+          </div>
+
+          <!-- Tổng tiền -->
+          <div class="order-sum">
+            <div><span>Tạm tính</span><span>{{ billSubtotal(bill) | number:'1.0-0' }}đ</span></div>
+            <div *ngIf="bill.shippingFee != null"><span>Phí vận chuyển</span><span>{{ bill.shippingFee | number:'1.0-0' }}đ</span></div>
+            <div *ngIf="bill.discountAmount">
+              <span>Giảm giá <em *ngIf="bill.voucherId">{{ bill.voucherId }}</em></span>
+              <span class="minus">−{{ bill.discountAmount | number:'1.0-0' }}đ</span>
+            </div>
+            <div class="sum-total"><span>Tổng thanh toán</span><b>{{ bill.totalAmount | number:'1.0-0' }}<sup>đ</sup></b></div>
+          </div>
+
+          <!-- Hành động -->
+          <div class="order-actions">
+            <a class="link-btn" routerLink="/about" fragment="hoi-dap"><mat-icon>support_agent</mat-icon>Cần hỗ trợ?</a>
+            <span class="spacer"></span>
+            <button class="wini-btn wini-btn--ghost btn-sm danger" *ngIf="activeOrderTab === 'Chờ Xác Nhận'" (click)="cancelOrder(bill)">Huỷ đơn</button>
+            <button class="wini-btn wini-btn--ghost btn-sm" *ngIf="activeOrderTab === 'Đã Giao' || activeOrderTab === 'Hủy Đơn'" (click)="openOrderBook(bill.orderDetails[0])">
+              Mua lại
+            </button>
+          </div>
+        </article>
+
+        <div class="loading-orders" *ngIf="loadingBills"><span></span><span></span><span></span></div>
+
+        <div class="empty" *ngIf="!bills.length && !loadingBills">
+          <mat-icon>inventory_2</mat-icon>
+          <p>Không có đơn hàng nào ở trạng thái này.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<app-review-editor *ngIf="reviewTarget" [book]="reviewTarget.book" [existing]="reviewTarget.existing"
+  [customerId]="idcustomer" (saved)="onReviewSaved()" (closed)="reviewTarget = null"></app-review-editor>
+
+<app-footer></app-footer>

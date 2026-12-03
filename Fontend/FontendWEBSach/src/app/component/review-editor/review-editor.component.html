@@ -1,0 +1,43 @@
+<div class="rv-backdrop" (click)="close()">
+  <div class="rv-card" role="dialog" aria-modal="true" aria-labelledby="rv-title" (click)="$event.stopPropagation()">
+    <button class="rv-x" (click)="close()" aria-label="Đóng"><mat-icon>close</mat-icon></button>
+
+    <div class="rv-book">
+      <img *ngIf="book.image" [src]="book.image" alt="">
+      <div>
+        <span class="rv-eyebrow">{{ existing ? 'Sửa đánh giá' : 'Đánh giá sách đã mua' }}</span>
+        <h3 id="rv-title">{{ book.title }}</h3>
+        <span class="rv-verified"><mat-icon>verified</mat-icon>Đã mua tại Wini BookStore</span>
+      </div>
+    </div>
+
+    <div class="rv-stars" (mouseleave)="hover = 0" role="radiogroup" aria-label="Số sao">
+      <button type="button" *ngFor="let n of [1, 2, 3, 4, 5]" role="radio" [attr.aria-checked]="rating === n"
+        [attr.aria-label]="n + ' sao'" [class.on]="n <= shownRating" (mouseenter)="hover = n" (click)="rating = n">
+        <mat-icon>{{ n <= shownRating ? 'star' : 'star_border' }}</mat-icon>
+      </button>
+      <span class="rv-label">{{ labels[shownRating] }}</span>
+    </div>
+
+    <div class="rv-tags">
+      <button type="button" *ngFor="let t of quickTags" [class.used]="comment.includes(t)" (click)="addTag(t)">
+        <mat-icon>{{ comment.includes(t) ? 'check' : 'add' }}</mat-icon>{{ t }}
+      </button>
+    </div>
+
+    <label class="rv-field">
+      <span>Cảm nhận của bạn</span>
+      <textarea [(ngModel)]="comment" [maxlength]="maxLength" rows="4"
+        placeholder="Cuốn sách mang lại cho bạn điều gì? Bản in, nội dung, cảm xúc..."></textarea>
+      <small>{{ comment.length }}/{{ maxLength }}</small>
+    </label>
+
+    <div class="rv-actions">
+      <button class="wini-btn wini-btn--ghost" (click)="close()" [disabled]="saving">Huỷ</button>
+      <button class="wini-btn wini-btn--gold" (click)="save()" [disabled]="saving">
+        <mat-icon>{{ saving ? 'hourglass_top' : (existing ? 'save' : 'send') }}</mat-icon>
+        {{ existing ? 'Lưu thay đổi' : 'Gửi đánh giá' }}
+      </button>
+    </div>
+  </div>
+</div>

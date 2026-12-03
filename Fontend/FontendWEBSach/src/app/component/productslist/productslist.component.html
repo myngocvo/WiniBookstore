@@ -1,0 +1,27 @@
+<div class="book-grid" [class.book-grid--cart]="variant === 'cart'" appReveal="stagger">
+  <article class="book-card" [ngClass]="'book-card--' + variant" *ngFor="let product of products"
+    (click)="navigateToProduct(product.bookId, product.title)">
+    <div class="book-card__body">
+      <div class="book-card__cover">
+        <img [src]="product.image0" [alt]="product.title" loading="lazy">
+      </div>
+      <span class="book-card__cat">{{ product.categoryName || 'Sách' }}</span>
+      <h3 class="book-card__title" [title]="product.title">{{ product.title }}</h3>
+      <div class="book-card__rating">
+        <app-rating-decimal [rating]="product.averageRating"></app-rating-decimal>
+      </div>
+      <div class="book-card__price">
+        <b>{{ percent1(product.unitPrice, product.pricePercent) | number:'1.0-0' }}<sup>đ</sup></b>
+        <s *ngIf="product.pricePercent > 0">{{ product.unitPrice | number:'1.0-0' }}<sup>đ</sup></s>
+      </div>
+    </div>
+    <span *ngIf="product.pricePercent > 0" class="book-card__badge">{{ percent2(product.pricePercent) }}</span>
+    <span class="book-card__btn" aria-hidden="true">
+      <mat-icon>{{ variant === 'cart' ? 'shopping_bag' : 'north_east' }}</mat-icon>
+    </span>
+  </article>
+</div>
+<div class="see-more-container" *ngIf="loadedBooksCount > pageSize">
+  <ngb-pagination [collectionSize]="loadedBooksCount" (pageChange)="onPageChange($event)" [pageSize]="pageSize"
+    [(page)]="page" [maxSize]="5" aria-label="Phân trang"></ngb-pagination>
+</div>

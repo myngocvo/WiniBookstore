@@ -1,0 +1,164 @@
+<app-header></app-header>
+<div class="product">
+  <!-- ===== Thông tin chính ===== -->
+  <div class="container-k" *ngIf="productful">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a routerLink="/">Trang chủ</a><span class="crumb-sep">/</span>
+      <a routerLink="/shop">Sách</a><span class="crumb-sep">/</span>
+      <a routerLink="/shop" [queryParams]="{ cat: productful.catergoryID }">{{ productful.categoryName }}</a><span class="crumb-sep">/</span>
+      <b aria-current="page">{{ productful.title }}</b>
+    </nav>
+    <div class="product-content">
+      <div class="overlay" *ngIf="this.maxquantity <= 0">
+        <span>HẾT HÀNG</span>
+      </div>
+
+      <div class="product-left" appReveal="left">
+        <div class="product-left-small-img">
+          <img *ngFor="let img of [productful.image0, productful.image1, productful.image2, productful.image3]"
+            [src]="img" alt="" (mouseover)="changeImage(img)" (click)="changeImage(img)"
+            [class.active]="(selectedImage || productful.image0) === img">
+        </div>
+        <div class="product-left-big-img">
+          <div class="big-glow"></div>
+          <img [src]="selectedImage || productful.image0" [alt]="productful.title">
+        </div>
+      </div>
+
+      <div class="product-right" appReveal="stagger">
+        <span class="product-cat">{{ productful.categoryName }}</span>
+        <h1 class="product-title">{{ productful.title }}</h1>
+        <div class="product-meta">
+          <span>Tác giả <b>{{ productful.authorName }}</b></span>
+          <span class="dot"></span>
+          <span>Nhà xuất bản <b>{{ productful.supplierName }}</b></span>
+          <ng-container *ngIf="averageRating">
+            <span class="dot"></span>
+            <span class="meta-rating"><mat-icon>star</mat-icon><b>{{ averageRating | number:'1.1-1' }}</b> ({{ totalVotes }} đánh giá)</span>
+          </ng-container>
+        </div>
+
+        <div class="product-price">
+          <b>{{ percent1(productful.unitPrice, productful.pricePercent) | number:'1.0-0' }}<sup>đ</sup></b>
+          <ng-container *ngIf="productful.pricePercent > 0">
+            <s>{{ productful.unitPrice | number:'1.0-0' }}<sup>đ</sup></s>
+            <span class="badge">{{ percent2(productful.pricePercent) }}</span>
+          </ng-container>
+        </div>
+
+        <p class="product-desc">{{ productful.description }}</p>
+
+        <div class="quantity">
+          <span class="label">Số lượng</span>
+          <input type="number" min="1" [max]="this.maxquantity" [(ngModel)]="this.quantityfirst"
+            (ngModelChange)="updateQuantity(productful.bookId, this.quantityfirst)">
+          <span class="stock" *ngIf="this.maxquantity > 0">Còn {{ this.maxquantity }} cuốn</span>
+        </div>
+
+        <div class="product-right-button">
+          <button class="wini-btn wini-btn--ghost" (click)="addCart()">
+            <mat-icon>shopping_bag</mat-icon> Thêm vào giỏ
+          </button>
+          <button class="wini-btn wini-btn--gold" (click)="payment()">Mua ngay</button>
+        </div>
+
+        <ul class="perks">
+          <li><mat-icon>sell</mat-icon>Áp dụng mã giảm giá khi thanh toán</li>
+          <li><mat-icon>local_shipping</mat-icon>Phí giao hàng 20.000đ</li>
+          <li><mat-icon>payments</mat-icon>Thanh toán khi nhận hàng hoặc PayPal</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Chi tiết sản phẩm ===== -->
+  <div class="container-k">
+    <section class="panel">
+      <h2 class="wini-title"><b>Chi tiết</b> sản phẩm</h2>
+      <div class="detail">
+        <table class="detail-table">
+          <tbody>
+            <tr><th>Nhà xuất bản</th><td>{{ productful?.supplierName }}</td></tr>
+            <tr><th>Tác giả</th><td>{{ productful?.authorName }}</td></tr>
+            <tr><th>Thể loại</th><td>{{ productful?.categoryName }}</td></tr>
+            <tr><th>Năm xuất bản</th><td>{{ productful?.publishYear }}</td></tr>
+            <tr><th>Số trang</th><td>{{ productful?.pages }}</td></tr>
+            <tr><th>Kích thước</th><td>{{ productful?.dimensions }}</td></tr>
+          </tbody>
+        </table>
+        <p class="detail-desc">{{ productful?.description }}</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== Sản phẩm liên quan ===== -->
+  <section class="related">
+    <div class="container-k">
+      <div class="wini-section-head">
+        <h2 class="wini-title"><b>Sản phẩm</b> liên quan</h2>
+      </div>
+      <app-productslist [products]="productSameCategoryID" [loadedBooksCount]="loadedBooksCount" [pageSize]="pageSize"
+        [page]="page" (pageChange)="onPageChange($event)"></app-productslist>
+    </div>
+  </section>
+
+  <!-- ===== Đánh giá ===== -->
+  <div class="container-k">
+    <section class="panel">
+      <h2 class="wini-title"><b>Đánh giá</b> sản phẩm</h2>
+      <div class="rating">
+        <div class="rating-number">
+          <b>{{ (averageRating || 0) | number:'1.1-1' }}</b><span>/5</span>
+          <app-star-rating [rating]="averageRating"></app-star-rating>
+          <small>{{ totalVotes || 0 }} đánh giá</small>
+        </div>
+        <div class="rating-progress-bars">
+          <div class="rating-progress-bars-star" *ngFor="let a of ratingStatistical">
+            <span>{{ a.rating }} <mat-icon>star</mat-icon></span>
+            <div class="bar"><i [style.width.%]="(a.count / this.totalVotes) * 100"></i></div>
+            <small>{{ a.count }}</small>
+          </div>
+          <p class="no-review" *ngIf="!ratingStatistical?.length">Chưa có đánh giá nào cho cuốn sách này.</p>
+        </div>
+        <div class="rating-policy">
+          <!-- đã mua & nhận sách nhưng chưa đánh giá -->
+          <ng-container *ngIf="canReviewFromOrders && !myReview; else policyNote">
+            <span class="policy-icon policy-icon--gold"><mat-icon>rate_review</mat-icon></span>
+            <p><b>Bạn đã nhận cuốn sách này.</b> Hãy chia sẻ cảm nhận trong mục Đơn hàng đã hoàn thành.</p>
+            <a class="wini-btn wini-btn--gold" routerLink="/user" [queryParams]="{ tab: 'donHang', status: 'Đã Giao' }">
+              <mat-icon>rate_review</mat-icon> Đánh giá từ đơn hàng
+            </a>
+          </ng-container>
+          <ng-template #policyNote>
+            <span class="policy-icon"><mat-icon>verified_user</mat-icon></span>
+            <p *ngIf="myReview">Cảm ơn bạn đã đánh giá! Bạn có thể <b>sửa đánh giá</b> của mình ở danh sách bên dưới.</p>
+            <p *ngIf="!myReview">Chỉ khách hàng <b>đã mua và nhận sách</b> tại Wini BookStore mới có thể đánh giá, để mọi nhận xét đều đáng tin cậy.</p>
+          </ng-template>
+        </div>
+      </div>
+
+      <div class="comment" *ngFor="let productView of sortedReviews" [class.comment--mine]="productView.customerId === meId">
+        <span class="avatar">{{ (productView.customerName || '?').trim().split(' ').slice(-1)[0].charAt(0) }}</span>
+        <div class="comment-body">
+          <div class="comment-head">
+            <b>{{ productView.customerName }}</b>
+            <span class="mine-badge" *ngIf="productView.customerId === meId">Đánh giá của bạn</span>
+            <span class="buyer-badge" *ngIf="productView.customerId !== meId"><mat-icon>verified</mat-icon>Đã mua hàng</span>
+            <small>{{ productView.ngayCommemt | date: 'dd/MM/yyyy' }}</small>
+            <button class="edit-review" *ngIf="productView.customerId === meId" (click)="editingReview = productView">
+              <mat-icon>edit</mat-icon>Sửa
+            </button>
+          </div>
+          <app-star-rating [rating]="productView.rating"></app-star-rating>
+          <p>{{ productView.comment }}</p>
+        </div>
+      </div>
+      <p class="no-comment" *ngIf="!productViewinterface.length">Chưa có nhận xét nào cho cuốn sách này.</p>
+    </section>
+  </div>
+</div>
+
+<app-review-editor *ngIf="editingReview && productful" [book]="{ bookId: productful.bookId, title: productful.title, image: productful.image0 }"
+  [customerId]="meId" [existing]="editingReview" (saved)="onReviewSaved()" (closed)="editingReview = null"></app-review-editor>
+
+<app-footer></app-footer>

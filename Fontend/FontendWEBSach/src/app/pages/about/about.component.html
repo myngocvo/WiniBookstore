@@ -1,0 +1,186 @@
+<app-header></app-header>
+
+<!-- ============ HERO ============ -->
+<section class="about-hero">
+  <div class="container-k hero-grid">
+    <div class="hero-copy" appReveal="stagger">
+      <span class="eyebrow">Về chúng tôi</span>
+      <h1>{{ about.brand }}<br><span>{{ about.slogan }}</span></h1>
+      <p>{{ about.intro }}</p>
+      <div class="hero-actions">
+        <button class="wini-btn wini-btn--gold" (click)="scrollTo('chi-nhanh')">
+          <mat-icon>place</mat-icon> Xem chi nhánh
+        </button>
+        <button class="wini-btn wini-btn--dark-ghost" (click)="scrollTo('cau-chuyen')">Câu chuyện của Wini</button>
+      </div>
+    </div>
+    <div class="hero-stats" appReveal="stagger">
+      <div class="stat" *ngFor="let s of about.stats">
+        <b>{{ s.value }}</b>
+        <span>{{ s.label }}</span>
+      </div>
+    </div>
+  </div>
+  <nav class="about-nav container-k" aria-label="Mục lục">
+    <button (click)="scrollTo('cau-chuyen')">Câu chuyện</button>
+    <button (click)="scrollTo('gia-tri')">Sứ mệnh & giá trị</button>
+    <button (click)="scrollTo('dich-vu')">Dịch vụ</button>
+    <button (click)="scrollTo('chi-nhanh')">Chi nhánh</button>
+    <button (click)="scrollTo('chinh-sach')">Chính sách</button>
+    <button (click)="scrollTo('hoi-dap')">Hỏi đáp</button>
+  </nav>
+</section>
+
+<main class="about">
+  <!-- ============ CÂU CHUYỆN ============ -->
+  <section class="container-k story" id="cau-chuyen">
+    <div class="story-text" appReveal="left">
+      <h2 class="wini-title"><b>Câu chuyện</b> của Wini</h2>
+      <p *ngFor="let p of about.story">{{ p }}</p>
+    </div>
+    <ol class="timeline" appReveal="stagger">
+      <li *ngFor="let m of about.milestones; let last = last" [class.last]="last">
+        <span class="tl-year">{{ m.year }}</span>
+        <div>
+          <b>{{ m.title }}</b>
+          <p>{{ m.text }}</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ============ SỨ MỆNH & GIÁ TRỊ ============ -->
+  <section class="cream-band" id="gia-tri">
+    <div class="container-k">
+      <div class="mv-grid" appReveal="stagger">
+        <article class="mv-card mv-card--dark">
+          <mat-icon>flag</mat-icon>
+          <h3>{{ about.mission.title }}</h3>
+          <p>{{ about.mission.text }}</p>
+        </article>
+        <article class="mv-card">
+          <mat-icon>visibility</mat-icon>
+          <h3>{{ about.vision.title }}</h3>
+          <p>{{ about.vision.text }}</p>
+        </article>
+      </div>
+
+      <div class="wini-section-head values-head" appReveal>
+        <h2 class="wini-title"><b>Giá trị</b> cốt lõi</h2>
+      </div>
+      <div class="values-grid" appReveal="stagger">
+        <article class="value-card" *ngFor="let v of about.values; let i = index">
+          <span class="value-num">0{{ i + 1 }}</span>
+          <span class="value-icon"><mat-icon>{{ v.icon }}</mat-icon></span>
+          <h4>{{ v.title }}</h4>
+          <p>{{ v.text }}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DỊCH VỤ ============ -->
+  <section class="container-k" id="dich-vu">
+    <div class="wini-section-head" appReveal>
+      <h2 class="wini-title"><b>Dịch vụ</b> tại Wini</h2>
+    </div>
+    <div class="services-grid" appReveal="stagger">
+      <article class="service" *ngFor="let s of about.services">
+        <span class="service-icon"><mat-icon>{{ s.icon }}</mat-icon></span>
+        <div>
+          <h4>{{ s.title }}</h4>
+          <p>{{ s.text }}</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ CHI NHÁNH ============ -->
+  <section class="branches-band" id="chi-nhanh">
+    <div class="container-k">
+      <div class="wini-section-head">
+        <h2 class="wini-title wini-title--light"><b>Hệ thống</b> chi nhánh</h2>
+        <span class="head-note">{{ about.branches.length }} cửa hàng · Hotline chung {{ about.hotline }}</span>
+      </div>
+
+      <div class="branches">
+        <div class="branch-list" role="tablist" appReveal="stagger">
+          <button class="branch" *ngFor="let b of about.branches" role="tab" [attr.aria-selected]="selected.id === b.id"
+            [class.active]="selected.id === b.id" (click)="selectBranch(b)">
+            <span class="branch-pin"><mat-icon>{{ b.isFlagship ? 'star' : 'place' }}</mat-icon></span>
+            <span class="branch-main">
+              <b>{{ b.name }}</b>
+              <small>{{ b.address }}, {{ b.city }}</small>
+            </span>
+            <span class="branch-tag">{{ b.tag }}</span>
+          </button>
+        </div>
+
+        <div class="branch-detail" appReveal="right">
+          <div class="map">
+            <iframe [src]="mapUrl" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              [title]="'Bản đồ ' + selected.name"></iframe>
+          </div>
+          <div class="detail-body">
+            <div class="detail-head">
+              <div>
+                <span class="detail-tag">{{ selected.tag }}</span>
+                <h3>{{ selected.name }}</h3>
+              </div>
+              <a class="wini-btn wini-btn--gold" [href]="directions(selected)" target="_blank" rel="noopener">
+                <mat-icon>directions</mat-icon> Chỉ đường
+              </a>
+            </div>
+            <ul class="detail-info">
+              <li><mat-icon>location_on</mat-icon><span>{{ selected.address }}, {{ selected.city }}</span></li>
+              <li><mat-icon>schedule</mat-icon><span>{{ selected.hours }}<br>{{ selected.weekend }}</span></li>
+              <li><mat-icon>square_foot</mat-icon><span>Diện tích {{ selected.area }}</span></li>
+              <li><mat-icon>call</mat-icon><span>{{ about.hotline }}</span></li>
+            </ul>
+            <div class="detail-features">
+              <span *ngFor="let f of selected.features">{{ f }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CHÍNH SÁCH ============ -->
+  <section class="container-k" id="chinh-sach">
+    <div class="wini-section-head">
+      <h2 class="wini-title"><b>Chính sách</b> mua hàng</h2>
+    </div>
+    <div class="policy-grid" appReveal="stagger">
+      <article class="policy" *ngFor="let p of about.policies">
+        <mat-icon>{{ p.icon }}</mat-icon>
+        <h4>{{ p.title }}</h4>
+        <p>{{ p.text }}</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ HỎI ĐÁP ============ -->
+  <section class="container-k faq-wrap" id="hoi-dap">
+    <div class="faq-intro" appReveal="left">
+      <h2 class="wini-title"><b>Câu hỏi</b> thường gặp</h2>
+      <p>Chưa tìm thấy câu trả lời? Liên hệ với Wini qua hotline hoặc email, chúng tôi phản hồi trong giờ làm việc.</p>
+      <div class="contact-card">
+        <span><mat-icon>call</mat-icon>{{ about.hotline }}</span>
+        <span><mat-icon>mail</mat-icon>{{ about.email }}</span>
+        <span><mat-icon>apartment</mat-icon>{{ about.headOffice }}</span>
+      </div>
+    </div>
+    <div class="faq-list" appReveal="stagger">
+      <div class="faq" *ngFor="let f of about.faqs; let i = index" [class.open]="openFaq === i">
+        <button class="faq-q" (click)="toggleFaq(i)" [attr.aria-expanded]="openFaq === i">
+          {{ f.q }}
+          <mat-icon>{{ openFaq === i ? 'remove' : 'add' }}</mat-icon>
+        </button>
+        <p class="faq-a" *ngIf="openFaq === i">{{ f.a }}</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<app-footer></app-footer>

@@ -1,0 +1,70 @@
+<app-header></app-header>
+<div class="page-cart">
+  <div class="container-k">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a routerLink="/">Trang chủ</a><span class="crumb-sep">/</span>
+      <a routerLink="/shop">Sách</a><span class="crumb-sep">/</span>
+      <b aria-current="page">Giỏ hàng</b>
+    </nav>
+    <h1 class="wini-title"><b>Giỏ hàng</b> của bạn</h1>
+
+    <!-- Có sản phẩm -->
+    <div id="cart">
+      <div class="main-cart">
+        <section class="left-cart" appReveal>
+          <div class="cart-head">
+            <mat-checkbox (change)="selectAll($event)">Chọn tất cả ({{ books.length }})</mat-checkbox>
+            <span>Đơn giá</span>
+            <span>Số lượng</span>
+            <span>Thành tiền</span>
+            <span></span>
+          </div>
+
+          <div class="cart-row" *ngFor="let cart of books">
+            <div class="cart-item">
+              <mat-checkbox (change)="toggleCheckbox($event, cart.bookId)" [(ngModel)]="isChecked[cart.bookId]"></mat-checkbox>
+              <img [src]="cart.image0" [alt]="cart.title">
+              <div class="cart-info">
+                <small>{{ cart.categoryName }}</small>
+                <b>{{ cart.title }}</b>
+                <span>{{ cart.authorName }}</span>
+              </div>
+            </div>
+            <span class="cart-price">{{ percent1(cart.unitPrice, cart.pricePercent) | number:'1.0-0' }}<sup>đ</sup></span>
+            <div class="quantity">
+              <input type="number" placeholder="1" min="1" max="{{ cart.quantity }}" [(ngModel)]="quantity[cart.bookId]"
+                (ngModelChange)="updateQuantity(cart.bookId, quantity[cart.bookId])">
+            </div>
+            <span class="cart-total">
+              {{ ((quantity[cart.bookId] != null ? quantity[cart.bookId] : 1) * percent1(cart.unitPrice, cart.pricePercent)) | number:'1.0-0' }}<sup>đ</sup>
+            </span>
+            <button class="btn-trash" (click)="deletecart(cart.bookId)" title="Xoá khỏi giỏ" aria-label="Xoá khỏi giỏ">
+              <mat-icon>delete_outline</mat-icon>
+            </button>
+          </div>
+        </section>
+
+        <aside class="right-cart" appReveal="right" [revealDelay]="120">
+          <h2>Thành tiền</h2>
+          <div class="sum-row"><span>Số lượng sản phẩm</span><b>{{ this.totalProduct }}</b></div>
+          <div class="sum-row sum-row--total"><span>Tổng số tiền</span><b>{{ (this.totalmoney) | number:'1.0-0' }}<sup>đ</sup></b></div>
+          <p class="sum-note">Phí giao hàng và mã giảm giá được tính ở bước thanh toán.</p>
+          <button class="wini-btn wini-btn--gold btn-pay" (click)="BuyProduct()">
+            Thanh toán <mat-icon>arrow_forward</mat-icon>
+          </button>
+        </aside>
+      </div>
+    </div>
+
+    <!-- Giỏ trống -->
+    <div class="NO-CART" id="cartnone">
+      <div class="notification">
+        <span class="empty-icon"><mat-icon>shopping_bag</mat-icon></span>
+        <h2>Giỏ hàng đang trống</h2>
+        <p>Chưa có sản phẩm nào trong giỏ hàng của bạn.</p>
+        <button class="wini-btn wini-btn--gold" routerLink="/home">Mua sắm ngay</button>
+      </div>
+    </div>
+  </div>
+</div>
+<app-footer></app-footer>

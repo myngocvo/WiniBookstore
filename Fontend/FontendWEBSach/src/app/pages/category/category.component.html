@@ -1,0 +1,148 @@
+<app-header></app-header>
+<div class="cartegory">
+  <div class="container">
+
+    <!-- ================= BỘ LỌC ================= -->
+    <aside class="cartegory-left" appReveal="left">
+      <div class="cartegory-left-top">
+        <mat-icon>tune</mat-icon>
+        <p>Bộ lọc</p>
+        <button class="link" *ngIf="hasFilters" (click)="clearAll()">Xoá tất cả</button>
+      </div>
+
+      <!-- Thể loại -->
+      <section class="filter-block" *ngIf="isShop">
+        <div class="filter-head">
+          <p class="filter-label">Thể loại <span *ngIf="selectedCategories.size">({{ selectedCategories.size }})</span></p>
+          <button class="link" *ngIf="selectedCategories.size" (click)="clearCategories()">Bỏ chọn</button>
+        </div>
+        <div class="author-list">
+          <mat-checkbox *ngFor="let c of categories; trackBy: trackCategory" class="author-option"
+            [checked]="selectedCategories.has(c.id)" (change)="toggleCategory(c.id, $event.checked)">
+            <span class="author-name">{{ c.name }}</span>
+            <span class="author-count">{{ categoryCount(c) }}</span>
+          </mat-checkbox>
+        </div>
+      </section>
+
+      <!-- Khoảng giá -->
+      <section class="filter-block">
+        <div class="filter-head">
+          <p class="filter-label">Khoảng giá</p>
+          <button class="link" *ngIf="isPriceFiltered" (click)="resetPrice()">Đặt lại</button>
+        </div>
+
+        <div class="price-values">
+          <label class="price-box">
+            <span>Từ</span>
+            <input type="number" [min]="priceFloor" [max]="priceCeil" [step]="priceStep"
+              [(ngModel)]="minPrice" (change)="onPriceChange()">
+            <small>đ</small>
+          </label>
+          <span class="price-dash"></span>
+          <label class="price-box">
+            <span>Đến</span>
+            <input type="number" [min]="priceFloor" [max]="priceCeil" [step]="priceStep"
+              [(ngModel)]="maxPrice" (change)="onPriceChange()">
+            <small>đ</small>
+          </label>
+        </div>
+
+        <mat-slider class="price-slider" [min]="priceFloor" [max]="priceCeil" [step]="priceStep"
+          discrete [displayWith]="formatK">
+          <input matSliderStartThumb [(ngModel)]="minPrice" (ngModelChange)="onPriceChange()">
+          <input matSliderEndThumb [(ngModel)]="maxPrice" (ngModelChange)="onPriceChange()">
+        </mat-slider>
+        <div class="slider-scale"><span>{{ formatK(priceFloor) }}</span><span>{{ formatK(priceCeil) }}</span></div>
+
+        <div class="price-presets">
+          <button *ngFor="let p of pricePresets" class="chip" [class.active]="isPresetActive(p)"
+            [disabled]="p.min >= priceCeil" (click)="applyPreset(p)">{{ p.label }}</button>
+        </div>
+      </section>
+
+      <!-- Tác giả (chọn nhiều) -->
+      <section class="filter-block">
+        <div class="filter-head">
+          <p class="filter-label">Tác giả <span *ngIf="selectedAuthors.size">({{ selectedAuthors.size }})</span></p>
+          <button class="link" *ngIf="selectedAuthors.size" (click)="clearAuthors()">Bỏ chọn</button>
+        </div>
+        <div class="author-list">
+          <mat-checkbox *ngFor="let a of visibleAuthors; trackBy: trackAuthor" class="author-option"
+            [checked]="selectedAuthors.has(a.id)" (change)="toggleAuthor(a.id, $event.checked)">
+            <span class="author-name">{{ a.name }}</span>
+            <span class="author-count">{{ authorCount(a) }}</span>
+          </mat-checkbox>
+        </div>
+        <button class="show-more" *ngIf="authors.length > authorPreview" (click)="showAllAuthors = !showAllAuthors">
+          {{ showAllAuthors ? 'Thu gọn' : 'Xem thêm ' + (authors.length - authorPreview) + ' tác giả' }}
+          <mat-icon>{{ showAllAuthors ? 'expand_less' : 'expand_more' }}</mat-icon>
+        </button>
+      </section>
+    </aside>
+
+    <!-- ================= DANH SÁCH ================= -->
+    <section class="cartegory-right">
+      <div class="cartegory-right-top" appReveal>
+        <nav class="crumb" aria-label="Breadcrumb">
+          <a routerLink="/">Trang chủ</a><span class="crumb-sep">/</span>
+          <ng-container *ngIf="singleCategory || searchText; else allBooksCrumb">
+            <a routerLink="/shop" (click)="clearAll()">Sách</a><span class="crumb-sep">/</span>
+            <b aria-current="page">{{ searchText ? 'Tìm kiếm' : categoryName(singleCategory!) }}</b>
+          </ng-container>
+          <ng-template #allBooksCrumb><b aria-current="page">Sách</b></ng-template>
+        </nav>
+        <h1 class="wini-title" *ngIf="searchText"><b>Kết quả</b> cho “{{ searchText }}”</h1>
+        <h1 class="wini-title" *ngIf="!searchText && singleCategory"><b>Sách</b> {{ categoryName(singleCategory) }}</h1>
+        <h1 class="wini-title" *ngIf="!searchText && !singleCategory"><b>Tất cả</b> sách</h1>
+        <p class="shop-sub">Toàn bộ đầu sách của Wini BookStore — lọc theo thể loại, tác giả và khoảng giá.</p>
+      </div>
+
+      <!-- Thanh sắp xếp -->
+      <div class="toolbar" appReveal [revealDelay]="120">
+        <span class="count"><b>{{ filtered.length }}</b> / {{ allBooks.length }} cuốn sách</span>
+        <div class="sort">
+          <span class="sort-label">Sắp xếp</span>
+          <div class="sort-pills" role="radiogroup" aria-label="Sắp xếp">
+            <button *ngFor="let s of sortOptions" class="sort-pill" role="radio"
+              [attr.aria-checked]="sortKey === s.key" [class.active]="sortKey === s.key" (click)="setSort(s.key)">
+              <mat-icon>{{ s.icon }}</mat-icon>{{ s.label }}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bộ lọc đang áp dụng -->
+      <div class="active-filters" *ngIf="hasFilters">
+        <span class="af-chip" *ngIf="searchText">
+          Từ khoá: “{{ searchText }}”
+          <button (click)="clearSearch()" aria-label="Bỏ từ khoá"><mat-icon>close</mat-icon></button>
+        </span>
+        <span class="af-chip" *ngFor="let id of selectedCategories">
+          {{ categoryName(id) }}
+          <button (click)="toggleCategory(id, false)" aria-label="Bỏ thể loại"><mat-icon>close</mat-icon></button>
+        </span>
+        <span class="af-chip" *ngIf="isPriceFiltered">
+          {{ minPrice | number:'1.0-0' }}đ – {{ maxPrice | number:'1.0-0' }}đ
+          <button (click)="resetPrice()" aria-label="Bỏ lọc giá"><mat-icon>close</mat-icon></button>
+        </span>
+        <span class="af-chip" *ngFor="let id of selectedAuthors">
+          {{ authorName(id) }}
+          <button (click)="toggleAuthor(id, false)" aria-label="Bỏ tác giả"><mat-icon>close</mat-icon></button>
+        </span>
+        <button class="link" (click)="clearAll()">Xoá bộ lọc</button>
+      </div>
+
+      <app-productslist *ngIf="filtered.length" [products]="booksPagination" [loadedBooksCount]="filtered.length"
+        [pageSize]="pageSize" [page]="page" (pageChange)="onPageChange($event)"></app-productslist>
+
+      <div class="empty" *ngIf="!loading && !filtered.length">
+        <mat-icon>search_off</mat-icon>
+        <h3>Không có sách phù hợp</h3>
+        <p>Thử nới rộng khoảng giá hoặc bỏ bớt {{ isShop ? 'thể loại, ' : '' }}tác giả đã chọn.</p>
+        <button class="wini-btn wini-btn--gold" (click)="clearAll()">Xoá bộ lọc</button>
+      </div>
+    </section>
+  </div>
+</div>
+<app-footer></app-footer>

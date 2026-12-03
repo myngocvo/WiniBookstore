@@ -1,0 +1,152 @@
+/* Popup thông báo — phong cách Wini BookStore */
+.notify-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(2, 2, 4, .55);
+  backdrop-filter: blur(3px);
+  animation: notify-fade .18s ease-out;
+}
+
+.notify-card {
+  --accent: var(--wini-gold-600);
+  --accent-bg: var(--wini-gold-btn);
+  --accent-ink: var(--wini-ink);
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  padding: 36px 32px 28px;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, .35);
+  text-align: center;
+  font-family: var(--wini-font);
+  overflow: hidden;
+  animation: notify-pop .26s cubic-bezier(.2, .9, .3, 1.25);
+}
+
+/* dải màu trên cùng */
+.notify-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  background: var(--accent-bg);
+}
+
+.notify--error   { --accent: #c8102e; --accent-bg: linear-gradient(135deg, #f0677a, #c8102e); --accent-ink: #fff; }
+.notify--warning { --accent: #d9861c; --accent-bg: linear-gradient(135deg, #f8c46b, #e08a1e); --accent-ink: #3a2405; }
+.notify--confirm { --accent: var(--wini-gold-600); --accent-bg: var(--wini-gold-btn); --accent-ink: var(--wini-ink); }
+.notify--confirm.notify--danger .notify-ok { background: linear-gradient(135deg, #f0677a, #c8102e); color: #fff; }
+.notify--info    { --accent: #181a1a; --accent-bg: linear-gradient(135deg, #3a3a3c, #020204); --accent-ink: #f3e5af; }
+
+.notify-x {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #9a9384;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.notify-x:hover { background: var(--wini-cream); color: var(--wini-text); }
+.notify-x mat-icon { font-size: 20px; height: 20px; width: 20px; }
+
+.notify-icon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: var(--accent-bg);
+  color: var(--accent-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, .18), 0 0 0 8px rgba(0, 0, 0, .03);
+  animation: notify-icon .45s .08s cubic-bezier(.2, .9, .3, 1.4) both;
+}
+
+.notify-icon mat-icon { font-size: 38px; height: 38px; width: 38px; }
+
+.notify-title {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--wini-text);
+  margin: 0 0 8px;
+}
+
+.notify-message {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #5a564c;
+  margin: 0 0 24px;
+}
+
+.notify-ok {
+  min-width: 150px;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent-bg);
+  color: var(--accent-ink);
+  font-family: var(--wini-font);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, .15);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.notify-ok:hover { transform: translateY(-1px); box-shadow: 0 12px 22px rgba(0, 0, 0, .2); }
+.notify-ok:focus-visible { outline: 3px solid rgba(197, 160, 77, .45); outline-offset: 3px; }
+
+/* Hai nút cho popup xác nhận */
+.notify-actions { display: flex; gap: 10px; justify-content: center; }
+.notify-actions .notify-ok { min-width: 0; flex: 1; }
+
+.notify-cancel {
+  flex: 1;
+  padding: 12px 20px;
+  border-radius: 999px;
+  border: 1px solid #ddd5c1;
+  background: #fff;
+  color: var(--wini-text);
+  font-family: var(--wini-font);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.notify-cancel:hover { border-color: var(--wini-gold-600); background: var(--wini-cream); }
+
+/* thanh đếm thời gian tự đóng */
+.notify-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 4px;
+  width: 100%;
+  background: var(--accent-bg);
+  transform-origin: left;
+  animation: notify-countdown linear forwards;
+}
+
+@keyframes notify-fade { from { opacity: 0; } }
+@keyframes notify-pop { from { opacity: 0; transform: translateY(14px) scale(.92); } }
+@keyframes notify-icon { from { transform: scale(.4); opacity: 0; } }
+@keyframes notify-countdown { to { transform: scaleX(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .notify-backdrop, .notify-card, .notify-icon { animation: none; }
+}

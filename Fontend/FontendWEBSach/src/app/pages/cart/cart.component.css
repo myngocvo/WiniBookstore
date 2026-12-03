@@ -1,0 +1,195 @@
+/* GIỎ HÀNG — phong cách Wini BookStore */
+.page-cart {
+  font-family: var(--wini-font);
+  background: var(--wini-cream);
+  padding: 32px 0 72px;
+  min-height: 60vh;
+}
+
+.container-k {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 32px;
+  box-sizing: border-box;
+}
+
+.crumb { display: block; font-size: 12px; color: var(--wini-muted); margin-bottom: 8px; }
+.crumb b { color: var(--wini-text); font-weight: 600; }
+.page-cart .wini-title { font-size: 32px; margin-bottom: 26px; }
+
+#cart { display: none; }
+
+.main-cart {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 24px;
+  align-items: start;
+}
+
+/* Danh sách */
+.left-cart {
+  background: #fff;
+  border-radius: var(--wini-radius-lg);
+  box-shadow: var(--wini-shadow);
+  padding: 8px 24px;
+}
+
+.cart-head,
+.cart-row {
+  display: grid;
+  grid-template-columns: 1fr 110px 100px 120px 44px;
+  align-items: center;
+  gap: 12px;
+}
+
+.cart-head {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--wini-line);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .8px;
+  color: var(--wini-muted);
+}
+
+.cart-head span { text-align: center; }
+
+.cart-row {
+  padding: 18px 0;
+  border-bottom: 1px dashed var(--wini-line);
+}
+
+.cart-row:last-child { border-bottom: none; }
+
+.cart-item { display: flex; align-items: center; gap: 16px; min-width: 0; }
+
+.cart-item img {
+  width: 64px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 3px 6px 6px 3px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, .18);
+  flex-shrink: 0;
+}
+
+.cart-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.cart-info small { font-size: 11px; color: var(--wini-muted); }
+.cart-info b { font-size: 15px; font-weight: 700; color: #1c2340; line-height: 1.35; }
+.cart-info span { font-size: 12px; color: #666; }
+
+.cart-price { text-align: center; font-size: 14px; color: #555; }
+.cart-total { text-align: center; font-size: 16px; font-weight: 800; color: var(--wini-text); }
+
+.quantity { display: flex; justify-content: center; }
+
+.quantity input {
+  width: 72px;
+  height: 38px;
+  text-align: center;
+  border: 1px solid #ddd5c1;
+  border-radius: 999px;
+  font-family: var(--wini-font);
+  font-weight: 600;
+  outline: none;
+}
+
+.quantity input:focus { border-color: var(--wini-gold-600); }
+
+.btn-trash {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: #9a9384;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease;
+}
+
+.btn-trash:hover { background: #fdecee; color: var(--wini-red); }
+
+/* Tổng tiền */
+.right-cart {
+  position: sticky;
+  top: 100px;
+  padding: 26px;
+  border-radius: var(--wini-radius-lg);
+  background: var(--wini-bokeh);
+  color: #fff;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, .18);
+}
+
+.right-cart h2 { font-size: 20px; font-weight: 700; margin: 0 0 18px; color: var(--wini-gold-200); }
+
+.sum-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 10px 0;
+  font-size: 14px;
+  color: rgba(255, 255, 255, .75);
+}
+
+.sum-row b { color: #fff; }
+
+.sum-row--total {
+  border-top: 1px solid rgba(255, 255, 255, .14);
+  margin-top: 6px;
+  padding-top: 16px;
+}
+
+.sum-row--total b {
+  font-size: 26px;
+  font-weight: 800;
+  background: var(--wini-gold-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.sum-note { font-size: 12px; color: rgba(255, 255, 255, .5); margin: 8px 0 20px; }
+
+.btn-pay { width: 100%; justify-content: center; padding: 14px; font-size: 15px; }
+.btn-pay mat-icon { font-size: 18px; height: 18px; width: 18px; }
+
+/* Giỏ trống */
+.NO-CART { display: none; }
+
+.notification {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 56px 24px;
+  background: #fff;
+  border-radius: var(--wini-radius-lg);
+  box-shadow: var(--wini-shadow);
+}
+
+.empty-icon {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: var(--wini-gold-btn);
+  color: var(--wini-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.empty-icon mat-icon { font-size: 40px; height: 40px; width: 40px; }
+.notification h2 { font-size: 22px; font-weight: 800; margin: 0 0 6px; }
+.notification p { font-size: 14px; color: var(--wini-muted); margin: 0 0 22px; }
+
+@media (max-width: 960px) {
+  .main-cart { grid-template-columns: 1fr; }
+  .right-cart { position: static; }
+  .cart-head { display: none; }
+  .cart-row { grid-template-columns: 1fr auto auto; }
+  .cart-row .cart-item { grid-column: 1 / -1; }
+  .cart-price { display: none; }
+}

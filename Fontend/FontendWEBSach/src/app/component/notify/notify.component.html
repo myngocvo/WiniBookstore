@@ -1,0 +1,23 @@
+<div class="notify-backdrop" *ngIf="item" (click)="dismiss()">
+  <div class="notify-card" [ngClass]="'notify--' + item.type" [class.notify--danger]="item.danger" role="alertdialog"
+    aria-modal="true" [attr.aria-labelledby]="'notify-title-' + item.id" (click)="$event.stopPropagation()">
+    <button class="notify-x" (click)="dismiss()" aria-label="Đóng"><mat-icon>close</mat-icon></button>
+
+    <span class="notify-icon">
+      <mat-icon>{{ item.icon || icons[item.type] }}</mat-icon>
+    </span>
+
+    <h3 class="notify-title" [id]="'notify-title-' + item.id">{{ item.title }}</h3>
+    <p class="notify-message">{{ item.message }}</p>
+
+    <div class="notify-actions" *ngIf="item.type === 'confirm'; else single">
+      <button class="notify-cancel" (click)="close(false)">{{ item.cancelText }}</button>
+      <button class="notify-ok" (click)="close(true)">{{ item.confirmText }}</button>
+    </div>
+    <ng-template #single>
+      <button class="notify-ok" (click)="close()">Đã hiểu</button>
+    </ng-template>
+
+    <span class="notify-progress" *ngIf="item.autoClose" [style.animation-duration.ms]="item.autoClose"></span>
+  </div>
+</div>

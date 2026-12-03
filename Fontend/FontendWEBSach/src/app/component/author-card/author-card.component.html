@@ -1,0 +1,18 @@
+<section class="authors">
+  <div class="wini-section-head" appReveal>
+    <h2 class="wini-title"><b>Tác giả</b> yêu thích</h2>
+    <div class="authors-nav">
+      <button class="round-nav" (click)="scroll(track, -1)" aria-label="Trước"><mat-icon>chevron_left</mat-icon></button>
+      <button class="round-nav" (click)="scroll(track, 1)" aria-label="Sau"><mat-icon>chevron_right</mat-icon></button>
+    </div>
+  </div>
+  <div class="authors-track" #track appReveal="stagger">
+    <div class="author" *ngFor="let a of authors">
+      <div class="author-ring">
+        <img [src]="a.image" [alt]="a.name" loading="lazy">
+      </div>
+      <b>{{ a.name }}</b>
+      <small>Tác giả</small>
+    </div>
+  </div>
+</section>

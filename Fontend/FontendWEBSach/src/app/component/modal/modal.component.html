@@ -1,0 +1,142 @@
+<div class="modal-overlay" (click)="closeModal()">
+
+  <!-- ================= ĐĂNG KÝ / QUÊN MẬT KHẨU ================= -->
+  <div class="modal-content" id="formregister" style="display:none;" (click)="$event.stopPropagation()">
+    <div class="auth-card">
+      <aside class="auth-side">
+        <img class="auth-logo" src="assets/logo-gold.png" alt="Wini BookStore">
+        <div class="auth-books" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <h2>Đã có tài khoản?</h2>
+        <p>Đăng nhập để theo dõi đơn hàng, lưu giỏ hàng và nhận ưu đãi dành riêng cho bạn.</p>
+        <button class="auth-switch" (click)="FormLoginRegister()">Đăng nhập</button>
+      </aside>
+
+      <section class="auth-form">
+        <button class="auth-close" (click)="closeModal()" aria-label="Đóng"><mat-icon>close</mat-icon></button>
+        <span class="auth-eyebrow">{{ CheckStatusFormregister ? 'Khôi phục' : 'Thành viên mới' }}</span>
+        <h3 class="wini-title" *ngIf="!CheckStatusFormregister"><b>Tạo</b> tài khoản</h3>
+        <h3 class="wini-title" *ngIf="CheckStatusFormregister"><b>Quên</b> mật khẩu</h3>
+        <p class="auth-sub">Xác minh số điện thoại bằng mã OTP để tiếp tục.</p>
+
+        <label class="field">
+          <span>Số điện thoại</span>
+          <div class="input-wrap" id="sendOtp">
+            <mat-icon>phone_iphone</mat-icon>
+            <input [disabled]="isInputDisabledphone" type="text" [(ngModel)]="DataRegister.phone" name="phone"
+              placeholder="VD: 0912345678" (input)="JustNumber($event)">
+            <button type="button" class="send-otp" (click)="sendOTP()">Gửi OTP</button>
+          </div>
+        </label>
+        <div *ngIf="errorMessagePhone" class="error-message">{{ errorMessagePhone }}</div>
+
+        <label class="field">
+          <span>Mã OTP</span>
+          <div class="input-wrap">
+            <mat-icon>pin</mat-icon>
+            <input (keyup)="verifyOTP($event)" [disabled]="isInputDisabledOpt" autocomplete="off" type="text"
+              [(ngModel)]="DataRegister.otp" name="otp" placeholder="6 chữ số" maxlength="6">
+          </div>
+        </label>
+
+        <div id="name">
+          <label class="field">
+            <span>Họ và tên</span>
+            <div class="input-wrap">
+              <mat-icon>person_outline</mat-icon>
+              <input [disabled]="isInputDisabled" type="text" autocomplete="off" [(ngModel)]="DataRegister.username"
+                name="username" placeholder="Nhập họ tên">
+            </div>
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Mật khẩu</span>
+            <div class="input-wrap">
+              <mat-icon>lock_outline</mat-icon>
+              <input [disabled]="isInputDisabled" (keyup)="eyeError()" autocomplete="new-password"
+                [type]="showPassword ? 'text' : 'password'" [(ngModel)]="DataRegister.password" name="password"
+                placeholder="Tối thiểu 8 ký tự">
+              <button type="button" class="eye" *ngIf="eye" (click)="togglePasswordVisibility()" aria-label="Hiện mật khẩu">
+                <mat-icon>{{ showPassword ? 'visibility' : 'visibility_off' }}</mat-icon>
+              </button>
+            </div>
+          </label>
+          <label class="field">
+            <span>Xác nhận mật khẩu</span>
+            <div class="input-wrap">
+              <mat-icon>lock_outline</mat-icon>
+              <input [disabled]="isInputDisabled" (keyup)="eyeConfirmError()" autocomplete="new-password"
+                [type]="showPasswordConfirm ? 'text' : 'password'" [(ngModel)]="DataRegister.confirmPassword"
+                name="confirm_password" placeholder="Nhập lại mật khẩu">
+              <button type="button" class="eye" *ngIf="eyeConfirm" (click)="togglePasswordConfirmVisibility()" aria-label="Hiện mật khẩu">
+                <mat-icon>{{ showPasswordConfirm ? 'visibility' : 'visibility_off' }}</mat-icon>
+              </button>
+            </div>
+          </label>
+        </div>
+        <div *ngIf="errorPassword" class="strength" [attr.data-level]="errorPassword">Độ mạnh mật khẩu: <b>{{ errorPassword }}</b></div>
+        <div *ngIf="errorConfirmPassword" class="error-message">{{ errorConfirmPassword }}</div>
+
+        <button class="wini-btn wini-btn--gold auth-submit" id="btnregister" (click)="register()">Đăng ký</button>
+        <button class="wini-btn wini-btn--gold auth-submit" style="display:none" id="btnforget" (click)="Fogetpass()">Đặt lại mật khẩu</button>
+      </section>
+    </div>
+  </div>
+
+  <!-- ================= ĐĂNG NHẬP ================= -->
+  <div class="modal-content" id="formlogin" (click)="$event.stopPropagation()">
+    <div class="auth-card">
+      <aside class="auth-side">
+        <img class="auth-logo" src="assets/logo-gold.png" alt="Wini BookStore">
+        <div class="auth-books" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <h2>Chào mừng bạn đến với Wini BookStore</h2>
+        <p>Chưa có tài khoản? Đăng ký để mua sách nhanh hơn và theo dõi đơn hàng mọi lúc.</p>
+        <button class="auth-switch" (click)="FormLoginRegister()">Tạo tài khoản</button>
+      </aside>
+
+      <section class="auth-form">
+        <button class="auth-close" (click)="closeModal()" aria-label="Đóng"><mat-icon>close</mat-icon></button>
+        <span class="auth-eyebrow">Chào mừng trở lại</span>
+        <h3 class="wini-title"><b>Đăng</b> nhập</h3>
+        <p class="auth-sub">Đăng nhập bằng số điện thoại đã đăng ký.</p>
+
+        <label class="field">
+          <span>Số điện thoại</span>
+          <div class="input-wrap">
+            <mat-icon>phone_iphone</mat-icon>
+            <input [(ngModel)]="Datalogin.phoneLogin" name="phoneLogin" type="text" inputmode="numeric"
+              placeholder="VD: 0912345678" (input)="JustNumber($event)" autocomplete="username">
+          </div>
+        </label>
+
+        <label class="field">
+          <span>Mật khẩu</span>
+          <div class="input-wrap">
+            <mat-icon>lock_outline</mat-icon>
+            <input [(ngModel)]="Datalogin.passLogin" name="PassLogin" [type]="showPassword ? 'text' : 'password'"
+              placeholder="Nhập mật khẩu" autocomplete="current-password" (keyup.enter)="login()">
+            <button type="button" class="eye" (click)="togglePasswordVisibility()" aria-label="Hiện mật khẩu">
+              <mat-icon>{{ showPassword ? 'visibility' : 'visibility_off' }}</mat-icon>
+            </button>
+          </div>
+        </label>
+
+        <div class="auth-row">
+          <span class="demo-hint" *ngIf="demoMode">Demo: <b>0912345678</b> / <b>12345678</b></span>
+          <button type="button" class="link" (click)="ChangPageForget()">Quên mật khẩu?</button>
+        </div>
+
+        <button class="wini-btn wini-btn--gold auth-submit" (click)="login()">
+          Đăng nhập <mat-icon>arrow_forward</mat-icon>
+        </button>
+
+        <p class="auth-foot">Chưa có tài khoản? <button type="button" class="link" (click)="FormLoginRegister()">Đăng ký ngay</button></p>
+      </section>
+    </div>
+  </div>
+</div>
